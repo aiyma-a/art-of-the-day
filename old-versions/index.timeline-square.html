@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art of the Day · A Letter from the Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#2d1b0b;--red:#6b3a1a;--paper:#f6e9c8;--paper2:#ecd9a8}
+body{margin:0;color:var(--ink);font-family:"IM Fell English",Georgia,serif;font-size:19px;line-height:1.6;min-height:100vh;
+ background:#e8d5a8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.lock{overflow:hidden}
+.wrap{max-width:960px;margin:auto;padding:40px 22px 50px}
+h1{font:400 clamp(38px,7vw,64px)/1.05 "IM Fell English SC",serif;text-align:center;margin:0;color:var(--red)}
+.sub{text-align:center;font-style:italic;font-size:21px;margin:8px auto 30px;max-width:560px}
+.orn{text-align:center;color:var(--red);letter-spacing:.6em;margin:10px 0}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.era{position:relative;background:var(--paper);border:2px solid var(--red);padding:22px 14px 16px;text-align:center;cursor:pointer;font:inherit;color:inherit;box-shadow:4px 4px 0 rgba(122,31,31,.25);transition:.2s}
+.era:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:6px 8px 0 rgba(122,31,31,.3)}
+.era .wax{display:block;width:34px;height:34px;margin:-38px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d34b4b,#7a1f1f 70%);box-shadow:0 2px 4px rgba(0,0,0,.4);color:#f6c9c9;line-height:34px;font-size:15px}
+.era b{display:block;font:400 22px "IM Fell English SC",serif}.era span{font-style:italic;font-size:16px}
+.note{text-align:center;font-size:14px;opacity:.7;margin-top:34px;font-style:italic}a{color:var(--red)}
+/* ---------- overlay ---------- */
+.page{position:fixed;inset:0;z-index:50;overflow:auto;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
+ background:radial-gradient(ellipse at 50% 30%,var(--bgA,#e9d6aa),var(--bgB,#c9ae78) 95%)}
+.page.open{visibility:visible;opacity:1;transition:opacity .4s}
+.close{position:fixed;top:14px;left:14px;z-index:3;padding:8px 16px;font:700 14px "IM Fell English SC",serif;letter-spacing:.06em;color:var(--red);background:var(--paper);border:2px solid var(--red);cursor:pointer}
+/* envelope */
+.env-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1200px;transition:opacity .6s,transform .8s}
+.env-stage.gone{opacity:0;transform:translateY(60px) scale(1.15);pointer-events:none}
+.env{position:relative;width:min(380px,86vw);height:min(255px,58vw);transform-style:preserve-3d;filter:drop-shadow(0 20px 24px rgba(60,30,0,.45));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.env>*{position:absolute}
+.e-back{inset:0;background:#d6b684}
+.e-paper{left:5%;right:5%;top:6%;height:86%;background:var(--paper);box-shadow:inset 0 0 20px rgba(120,70,10,.3);transition:transform .9s cubic-bezier(.3,.8,.2,1) .5s}
+.e-front{inset:0;background:linear-gradient(160deg,#e8cb97,#d3ae78);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);z-index:2}
+.e-flap{left:0;top:0;width:100%;height:56%;background:linear-gradient(#cda46d,#e0be8a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .8s ease}
+.e-seal{left:50%;top:41%;width:56px;height:56px;margin:-14px 0 0 -28px;border-radius:50%;z-index:5;transition:opacity .4s,transform .4s;
+ background:radial-gradient(circle at 35% 30%,#e25c5c,#8c2222 65%,#5e1414);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 0 0 4px rgba(0,0,0,.12);color:#fbdada;font:700 22px/56px "IM Fell English SC",serif;text-align:center}
+.e-addr{left:0;right:0;bottom:12%;text-align:center;z-index:3;font:400 30px "Pinyon Script",cursive;color:#4a2a10}
+.e-addr small{display:block;font:italic 15px "IM Fell English",serif;margin-top:2px}
+.env.open .e-flap{transform:rotateX(180deg)}.env.open .e-flap.back{z-index:1}
+.env.open .e-seal{opacity:0;transform:scale(1.4)}
+.env.out .e-paper{transform:translateY(-62%)}
+.status{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-style:italic;color:#5a3a15}
+/* letter */
+.sheet-wrap{position:relative;min-height:100%;padding:70px 16px 70px;display:none}
+.sheet-wrap.show{display:block}
+.sheet{position:relative;max-width:720px;margin:0 auto;padding:56px 64px 60px;color:var(--ink);transform-origin:top;animation:unfold 1s cubic-bezier(.2,.8,.2,1) both;
+ background:radial-gradient(ellipse at 15% 0%,#fbf1d6,transparent 55%),radial-gradient(ellipse at 90% 100%,#e3cc93,transparent 55%),var(--paper);
+ box-shadow:0 2px 0 #cdb27a,0 24px 50px rgba(60,30,0,.45),inset 0 0 70px rgba(150,100,30,.28);font-family:"IM Fell DW Pica","IM Fell English",serif;font-size:20px;line-height:1.8}
+.sheet:before{content:"";position:absolute;inset:14px;border:1px solid rgba(122,31,31,.45);pointer-events:none}
+@keyframes unfold{from{opacity:0;transform:translateY(40px) scaleY(.6)}}
+@media(max-width:640px){.sheet{padding:40px 26px}}
+.dateline{text-align:right;font-style:italic;font-size:18px;margin:0 0 4px}
+.eyebrow{text-align:center;font:400 15px "IM Fell English SC",serif;letter-spacing:.2em;color:var(--red);margin:0}
+.sheet h2{font:400 clamp(26px,5vw,38px)/1.15 "IM Fell English SC",serif;text-align:center;color:var(--red);margin:6px 0 6px}
+.byline{text-align:center;font-style:italic;margin:0 0 6px}
+.sheet .salute{font:400 34px "Pinyon Script",cursive;margin:22px 0 6px;color:#4a2a10}
+.sheet p{margin:0 0 1.15em;text-align:justify;hyphens:auto;text-indent:1.6em}
+.sheet p.noind{text-indent:0}
+.sheet p.first:first-letter{float:left;font:400 4.1em/.8 "IM Fell English SC",serif;color:var(--red);padding:.06em .1em 0 0}
+.sheet h3{font:400 17px "IM Fell English SC",serif;letter-spacing:.18em;text-align:center;color:var(--red);margin:1.6em 0 .6em}
+.divider{text-align:center;color:var(--red);letter-spacing:.7em;margin:1.2em 0}
+.plate{margin:1.6em auto;max-width:520px;text-align:center}
+.plate .pic{position:relative;display:inline-block;padding:12px;background:#fffaf0;box-shadow:0 6px 18px rgba(60,30,0,.4);transform:rotate(-1deg)}
+.plate .pic:before,.plate .pic:after{content:"";position:absolute;width:70px;height:22px;background:rgba(214,186,120,.65);top:-8px}
+.plate .pic:before{left:-22px;transform:rotate(-38deg)}.plate .pic:after{right:-22px;transform:rotate(38deg)}
+.plate img{display:block;max-width:100%;max-height:560px}.plate figcaption{font-style:italic;font-size:16px;margin-top:12px}
+.fact{margin:1.4em 0;padding:14px 20px;border-left:3px solid var(--red);background:rgba(122,31,31,.07);font-style:italic;text-indent:0}
+.fact b{font:400 14px "IM Fell English SC",serif;letter-spacing:.18em;font-style:normal;color:var(--red);display:block}
+.sign{margin-top:2em;text-align:right;font-style:italic}.sign .name{font:400 32px "Pinyon Script",cursive;font-style:normal;color:#4a2a10;margin-top:4px}
+.sheet .wax{display:inline-block;width:62px;height:62px;border-radius:50%;margin-top:12px;background:radial-gradient(circle at 35% 30%,#e25c5c,#8c2222 65%,#5e1414);box-shadow:0 3px 8px rgba(0,0,0,.45);color:#fbdada;font:700 26px/62px "IM Fell English SC",serif;text-align:center}
+.ps{font-size:17px;margin-top:1.4em;text-indent:0}.tags{font-style:italic}
+
+.page.e-ren{--bgA:#e8d2a8;--bgB:#b3844f;--paper:#f6e6c6;--ink:#3b2412;--red:#8a3b12}
+.page.e-song{--bgA:#e2d6c2;--bgB:#a08c70;--paper:#f4ecdd;--ink:#3a3026;--red:#6b5236}
+.page.e-ming{--bgA:#deb998;--bgB:#84492a;--paper:#f3dfc3;--ink:#3a1f12;--red:#7c2d12}
+.page.e-qing{--bgA:#f0d594;--bgB:#b07c33;--paper:#f9edc6;--ink:#4a2f10;--red:#9a5a0e}
+.page .sheet{background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.55),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(120,70,20,.22),transparent 55%),var(--paper)}
+.sheet .wax,.e-seal,.era .wax,.bar .wax{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--red) 65%,#fff),var(--red) 65%,color-mix(in srgb,var(--red) 55%,#000))}
+.era{--red:#7a4a2a}.era[data-id=ren]{--red:#8a3b12;background:#f3e0bb}.era[data-id=song]{--red:#6b5236;background:#efe5d3}.era[data-id=ming]{--red:#7c2d12;background:#efd2b3}.era[data-id=qing]{--red:#9a5a0e;background:#f4e1a8}
+.era{border-color:var(--red)}.era b{color:var(--red)}
+body{background-color:#dcc29a}
+.sheet .fact{background:rgba(110,60,20,.08)}
+
+.tlscroll{overflow-x:auto;padding:6px 0 4px}
+.tl{position:relative;min-width:780px;height:262px;margin:0 6px 0 0}
+.rowlab{position:absolute;left:0;width:70px;font:400 15px "IM Fell English SC",serif;letter-spacing:.1em;color:#6b3a1a;transform:rotate(-90deg) translate(-34px,-6px);transform-origin:left top;white-space:nowrap;display:none}
+.chart{position:absolute;left:0;right:0;top:0;height:262px}
+.lane{position:absolute;left:0;right:0;height:78px;margin-top:6px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/10.5 - 1px),rgba(107,58,26,.14) 0 calc(100%/10.5));border-top:1px solid rgba(107,58,26,.25);border-bottom:1px solid rgba(107,58,26,.25);background-color:rgba(255,248,230,.35)}
+.tick{position:absolute;top:186px;bottom:0;width:0}.tick i{position:absolute;left:0;top:0;height:14px;border-left:2px solid #6b3a1a}.tick span{position:absolute;left:-22px;top:16px;width:44px;text-align:center;font:italic 16px "IM Fell English",serif;color:#5a3a1f}
+.chart:after{content:"";position:absolute;left:0;right:0;top:186px;border-top:2px solid #6b3a1a}
+.bar{position:absolute;height:66px;padding:6px 8px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit;border:2px solid var(--red);background:var(--bg);box-shadow:3px 4px 0 rgba(90,50,20,.3);transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible}
+.bar .wax{position:absolute;top:-13px;left:-13px;width:24px;height:24px;border-radius:50%;font-size:11px;line-height:24px;margin:0;color:#fbe8d0}
+.bar b{font:400 19px/1.1 "IM Fell English SC",serif;color:var(--red)}.bar .yrs{font-style:italic;font-size:15px}
+.bar:hover{transform:translateY(-4px);box-shadow:4px 9px 0 rgba(90,50,20,.3);z-index:3}
+.bar[data-id=ren]{--red:#8a3b12;--bg:#f3d9a8}.bar[data-id=song]{--red:#6b5236;--bg:#ece0c9}.bar[data-id=ming]{--red:#7c2d12;--bg:#eac7a6}.bar[data-id=qing]{--red:#9a5a0e;--bg:#f3dc9c}
+.yuan{position:absolute;height:66px;background:repeating-linear-gradient(45deg,rgba(107,58,26,.18) 0 4px,transparent 4px 9px);border:1px dashed rgba(107,58,26,.5)}
+.hintline{text-align:center;font-style:italic;opacity:.8;margin:14px 0 0}
+.lane em{position:absolute;left:8px;top:2px;font:400 13px "IM Fell English SC",serif;letter-spacing:.14em;color:rgba(107,58,26,.7)}
+</style></head><body>
+<div class="wrap">
+ <h1>Art of the Day</h1><p class="sub">A letter from the gallery arrives each day. Choose an age, and break the seal.</p>
+ <div class="orn">✦ ❖ ✦</div>
+ <div class="tlscroll"><div class="tl" id="eras"></div></div><p class="hintline">Tap an age on the timeline to open its letter.</p>
+ <p class="note">Artworks and museum data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>.</p>
+</div>
+<div class="page" id="page"></div>
+<script>
+const MET="https://collectionapi.metmuseum.org/public/collection/v1";
+const ERAS=[
+{id:"ren",from:1400,to:1600,row:0,name:"Renaissance",sub:"Europe, 1400–1600",q:"departmentId=11&dateBegin=1400&dateEnd=1600&q=painting",
+ look:"Look at how the figures are arranged. Do they form a triangle, or a ring around the centre? Follow the lines of the floor, the walls or the folds of the cloth, and see where they lead your eye.",
+ essay:[
+ "The word Renaissance means “rebirth”. In the fifteenth century, scholars and artists, above all in the Italian city-states of Florence, Venice and Rome, looked back to the writings and sculptures of ancient Greece and Rome and set out to revive them. Wealthy merchant families, princes and the Church paid for chapels, palaces and portraits, and artists slowly stopped being anonymous craftsmen and became celebrated individuals whose names people knew.",
+ "Painters learned to turn a flat panel into a window onto another world. Linear perspective, in which parallel lines seem to meet at a single point on the horizon, was worked out in Florence in the early 1400s. Artists studied anatomy, light and shadow, and soon after, oil paint, which dries slowly and lets colours be blended softly and built up in glowing layers, spread south from the Low Countries into Italy.",
+ "North of the Alps, painters such as Jan van Eyck had already pushed oil painting to astonishing detail, and the printing press, introduced in Europe around 1450, carried images and ideas from city to city. By the end of the sixteenth century the calm balance of the early Renaissance was giving way to the drama and movement we now call the Baroque."]},
+{id:"song",from:960,to:1279,row:1,name:"Song dynasty",sub:"China, 960–1279",q:"departmentId=6&dateBegin=960&dateEnd=1279&geoLocation=China&medium=Paintings&q=painting",
+ look:"Notice how much of the picture is left empty. Is it mist, water or open sky? Ask yourself what the painter wanted you to imagine in that space.",
+ essay:[
+ "The Song dynasty began in 960 and is often called a golden age of Chinese culture. Cities grew large, trade by river and sea flourished, printing spread books and learning, and an examination system created a class of scholar-officials who prized poetry, calligraphy and painting as the marks of a cultivated person. In 1127 the north fell to invaders and the court moved south, so historians speak of the Northern Song and the Southern Song.",
+ "Landscape painting reached a peak. Rather than copy a view exactly, artists tried to capture its spirit: towering mountains, drifting mist, tiny travellers and fishermen, and wide stretches of bare silk that let the viewer’s imagination wander. Ink was used in every shade from pale grey to deep black, and the brush became an instrument of feeling as much as of description.",
+ "Painting was not only landscape. Court artists produced finely detailed pictures of birds, flowers and insects, as well as scenes of daily life, while scholars painted bamboo and blossoming branches in quick, personal strokes. Many works survive as hanging scrolls, handscrolls and album leaves, formats meant to be unrolled, studied and enjoyed slowly."]},
+{id:"ming",from:1368,to:1644,row:1,name:"Ming dynasty",sub:"China, 1368–1644",q:"departmentId=6&dateBegin=1368&dateEnd=1644&geoLocation=China&medium=Paintings&q=painting",
+ look:"Is there writing on the painting? Poems, inscriptions and red seals are part of the artwork itself. Try to see how the calligraphy balances the picture.",
+ essay:[
+ "The Ming dynasty began in 1368, when Zhu Yuanzhang drove out the Mongol-led Yuan rulers and became the first Ming emperor. For nearly three centuries the empire was large and prosperous. The Forbidden City was built in Beijing in the early fifteenth century, porcelain from Jingdezhen was traded across the world, and cities such as Suzhou became centres of art, books and fashion.",
+ "Painting followed several paths. The imperial court favoured polished work in rich colour: birds, flowers, figures and official portraits. Meanwhile, in cities like Suzhou, scholar-painters of what is called the Wu school painted for themselves and their friends, blending poetry, calligraphy and image on a single scroll so that each part spoke to the others.",
+ "Religious and legendary subjects, including Daoist immortals and Buddhist figures, were also popular. In the later Ming period artists grew more experimental, and a growing market for art, books and prints meant that more people than ever could own, collect and talk about pictures."]},
+{id:"qing",from:1644,to:1912,row:1,name:"Qing dynasty",sub:"China, 1644–1912",q:"departmentId=6&dateBegin=1644&dateEnd=1912&geoLocation=China&medium=Paintings&q=painting",
+ look:"Compare the brushwork across the picture. Is it careful and controlled, or loose and daring? Does the painter seem to be following an old model or breaking away from it?",
+ essay:[
+ "The Qing dynasty was founded by the Manchus, who took Beijing in 1644 and ruled China until 1912, the last imperial dynasty in its history. Emperors such as Kangxi, Yongzheng and Qianlong expanded the empire, supported the arts and built enormous collections, and the court workshops turned out everything from paintings to porcelain and jade.",
+ "Painting was a meeting of traditions. The so-called Orthodox masters revered the great styles of the past and reworked them with discipline, while individualist artists such as Bada Shanren and Shitao used bold, expressive brushwork, shaped in part by the upheaval of the change of dynasty. At court, painters, some of them taught by European Jesuits such as Giuseppe Castiglione, blended Chinese subjects with Western ideas of shading and perspective.",
+ "In the eighteenth and nineteenth centuries, busy trading cities such as Yangzhou and later Shanghai supported lively schools of painters who sold works to merchants, and by 1900 new ideas arriving from abroad were already beginning to change what Chinese art could be."]}];
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const longDate=()=>new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+function lc(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function factList(o){
+  const f=[],yr=new Date().getFullYear();
+  if(o.objectEndDate&&o.objectEndDate<yr)f.push(`This work is roughly ${yr-o.objectEndDate} years old, and it has survived wars, fires, damp and the carelessness of centuries to reach us.`);
+  if(o.medium)f.push(`It is made with ${lc(o.medium)}, materials the artist had to prepare, grind, stretch or mix by hand.`);
+  if(o.dimensions)f.push(`The museum records its size as ${o.dimensions}. Seeing it in person, at that scale, changes how it feels.`);
+  if(!o.artistDisplayName&&o.culture)f.push(`Nobody has recorded the maker’s name, so the museum attributes it to ${o.culture} culture. For much of history, great art was made by people history forgot.`);
+  if(o.artistDisplayBio)f.push(`The artist is described in the museum’s records as “${o.artistDisplayBio}”, which tells us a good deal about when and where this picture was made.`);
+  return f.length?f:["Every painting is a conversation between a maker and the people who look at it, sometimes centuries later."]}
+function letter(o,era){
+  const a=o.artistDisplayName,date=o.objectDate,fl=factList(o),tags=(o.tags||[]).map(t=>t.term).slice(0,8);
+  const fact=fl[hash(today()+o.objectID)%fl.length];
+  const by=a?`by ${esc(a)}`:"by an artist whose name has not come down to us";
+  const P=[];
+  P.push(`<p class="first">Today, ${esc(longDate())}, I send you a picture from the ${esc(era.name)}: a work called “${esc(o.title)}”, ${by}${date?(/^(undated|ca\.|about|probably)/i.test(date)?`, ${esc(lc(date))}`:`, dated ${esc(date)}`):""}. I have chosen it by lot from the gallery’s cases, which is how every letter of mine begins, and I think you will find that it repays a slow look.</p>`);
+  P.push(`<div class="plate"><div class="pic"><img src="${esc(o.primaryImage||o.primaryImageSmall)}" alt="${esc(o.title)}"></div><figcaption>The enclosed plate: “${esc(o.title)}”${date?`, ${esc(date)}`:""}</figcaption></div>`);
+  P.push(`<div class="fact"><b>The fact of the day</b>${esc(fact)}</div>`);
+  if(a)P.push(`<p>As for the maker: ${esc(a)}${o.artistDisplayBio?`, whom the museum’s catalogue describes as ${esc(o.artistDisplayBio)}`:""}. ${o.artistDisplayName&&o.culture?`The work belongs to ${esc(o.culture)} tradition. `:""}Whenever a name survives, it is worth pausing over it, for it means someone, long ago, cared enough to sign, to be remembered, or to be recorded by those who admired the work.</p>`);
+  else P.push(`<p>No name has been handed down for the maker${o.culture?`, though the museum attributes the piece to ${esc(o.culture)} culture`:""}. I find that rather moving: a person once sat down, mixed pigments and made this with great care, and what we have left is only the work, which still speaks for them.</p>`);
+  P.push(`<div class="divider">❦</div><h3>The age it comes from</h3>`);
+  era.essay.forEach(t=>P.push(`<p>${esc(t)}</p>`));
+  P.push(`<h3>How to look</h3><p>${esc(era.look)}</p>`);
+  const det=[o.medium&&`it is made with ${lc(o.medium)}`,o.dimensions&&`it measures ${o.dimensions}`,o.classification&&`the museum files it under “${o.classification}”`,o.department&&`in its ${o.department} department`].filter(Boolean);
+  if(det.length)P.push(`<p>For the record, ${det.map(esc).join("; ")}.${o.creditLine?` It reached the museum as: ${esc(o.creditLine)}.`:""}</p>`);
+  if(tags.length)P.push(`<p class="tags">The museum’s catalogue lists these subjects: ${tags.map(esc).join(", ")}.</p>`);
+  P.push(`<div class="divider">✦ ❖ ✦</div><p class="noind">That is all for today. Tomorrow another envelope will arrive with another age, another hand and another story. Until then, keep looking.</p>`);
+  P.push(`<div class="sign">Yours in wonder,<div class="name">The Keeper of the Gallery</div><span class="wax">✦</span></div>`);
+  P.push(`<p class="ps"><b>P.S.</b> To see this work as the museum shows it, <a href="${esc(o.objectURL)}" target="_blank" rel="noopener">visit its page at the Met</a>.</p>`);
+  return `<div class="dateline">${esc(longDate())}</div><p class="eyebrow">${esc(era.name)} · ${esc(era.sub)}</p><h2>${esc(o.title)}</h2><div class="byline">${a?esc(a):"Maker unknown"}</div><div class="salute">Dear friend,</div>${P.join("")}`}
+const Y0=900,Y1=1950,pct=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
+{let h='<div class="rowlab" style="top:18px">Europe</div><div class="rowlab" style="top:108px">China</div><div class="chart">';
+ for(let y=1000;y<=1900;y+=100)h+=`<div class="tick" style="left:${pct(y)}%"><i></i><span>${y}</span></div>`;
+ h+=`<div class="tick today" style="left:${pct(1950)}%"></div><div class="lane" style="top:0"><em>Europe</em></div><div class="lane" style="top:90px"><em>China</em></div>`;
+ h+=ERAS.map(e=>`<button class="bar" data-id="${e.id}" style="left:${pct(e.from)}%;width:${(pct(e.to)-pct(e.from)).toFixed(2)}%;top:${e.row*90+12}px"><span class="wax">✦</span><b>${e.name}</b><span class="yrs">${e.from}–${e.to}</span></button>`).join("");
+ h+='<div class="yuan" style="left:'+pct(1279)+'%;width:'+(pct(1368)-pct(1279)).toFixed(2)+'%;top:102px" title="Yuan dynasty, 1279–1368"></div></div>';
+ $("#eras").innerHTML=h}
+$("#eras").onclick=e=>{const b=e.target.closest(".bar");if(b)show(b.dataset.id)};
+function closePage(){$("#page").classList.remove("open");document.body.classList.remove("lock")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePage()});
+async function fetchWork(era){
+  const res=await j(MET+".1/search?hasImages=true&isPublicDomain=true&limit=1000&"+era.q);
+  const ids=(res.objectIDs||[]).slice().sort((a,b)=>a-b);if(!ids.length)throw 0;
+  const start=hash(today()+era.id)%ids.length;
+  for(let i=0;i<8;i++){try{const d=await j(MET+"/objects/"+ids[(start+i)%ids.length]);if(d.primaryImageSmall&&d.title)return d}catch{}}
+  throw 0}
+async function show(id){
+  const era=ERAS.find(e=>e.id===id),pg=$("#page");
+  pg.className="page e-"+id;pg.innerHTML=`<button class="close" id="close">← Back</button><div class="env-stage" id="es"><div class="env" id="env"><div class="e-back"></div><div class="e-paper"></div><div class="e-front"></div><div class="e-flap" id="flap"></div><div class="e-seal">✦</div><div class="e-addr">To the Curious Reader<small>${esc(era.name)} · ${esc(era.sub)}</small></div></div><div class="status" id="st">A letter is on its way…</div></div><div class="sheet-wrap" id="sw"></div>`;
+  $("#close").onclick=closePage;document.body.classList.add("lock");pg.classList.add("open");pg.scrollTop=0;
+  try{
+    const [o]=await Promise.all([fetchWork(era),sleep(1100)]);
+    $("#st").textContent="Breaking the seal…";
+    $("#env").classList.add("open");await sleep(450);$("#flap").classList.add("back");
+    await sleep(450);$("#env").classList.add("out");await sleep(1100);
+    $("#sw").innerHTML=`<article class="sheet">${letter(o,era)}</article>`;$("#sw").classList.add("show");$("#es").classList.add("gone");pg.scrollTop=0;
+  }catch(e){$("#st").textContent="The post was delayed. Check your connection and try again."}}
+{const h=location.hash.slice(1);if(ERAS.some(e=>e.id===h))show(h)}
+</script></body></html>

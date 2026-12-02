@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art of the Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b0f1a;--panel:#2a1626;--ink:#f3e6c8;--gold:#d4af37;--gold2:#f2d77a;--dim:#c9b68a;--a:#d4af37}
+body.t-ren{--a:#d4af37}body.t-song{--a:#7fb5a6}body.t-ming{--a:#d95b43}body.t-qing{--a:#e0b33a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.6;
+ background:radial-gradient(ellipse at 50% 0%,#3d2040 0,#1b0f1a 60%) fixed,var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l8 14-8 8-8-8zM30 34l8 14-8 8-8-8zM4 30l14-8 8 8-8 8zM34 30l14-8 8 8-8 8z' fill='none' stroke='%23d4af37' stroke-width='1'/%3E%3C/svg%3E")}
+.wrap{position:relative;max-width:980px;margin:auto;padding:34px 22px 60px}
+header{text-align:center;padding:10px 0 22px}
+.crest{font-size:30px;color:var(--gold);letter-spacing:14px}
+h1{font:700 clamp(30px,6vw,52px)/1.1 "Cinzel Decorative","Cinzel",Georgia,serif;margin:6px 0;color:var(--gold2);text-shadow:0 2px 0 #5b3a10,0 0 24px rgba(212,175,55,.35)}
+.sub{margin:6px auto 0;max-width:560px;color:var(--dim);font-style:italic;font-size:20px}
+.rule{display:flex;align-items:center;gap:14px;color:var(--gold);margin:18px auto;max-width:520px}
+.rule:before,.rule:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.era{position:relative;padding:20px 14px 16px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);
+ background:linear-gradient(160deg,#3a1f36,#2a1626);border:1px solid var(--gold);outline:1px solid rgba(212,175,55,.4);outline-offset:-7px;transition:.25s}
+.era:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(212,175,55,.25)}
+.era.on{background:linear-gradient(160deg,#6a4a12,#3a2508);box-shadow:0 0 26px rgba(212,175,55,.45)}
+.era b{display:block;font:700 18px "Cinzel",Georgia,serif;letter-spacing:.06em;color:var(--gold2)}
+.era span{display:block;color:var(--dim);font-style:italic;margin-top:2px}.era i{font-style:normal;color:var(--gold);font-size:18px}
+#out{margin-top:34px}
+.card{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:30px;
+ background:linear-gradient(170deg,#321a2f,#231120);border:3px double var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.35);animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card:before,.card:after{content:"❦";position:absolute;color:var(--gold);font-size:26px;background:#2a1626;padding:0 8px}
+.card:before{top:-17px;left:50%;transform:translateX(-50%)}.card:after{bottom:-17px;left:50%;transform:translateX(-50%) rotate(180deg)}
+@media(max-width:720px){.card{grid-template-columns:1fr;padding:22px}}
+.frame{align-self:start;padding:14px;background:linear-gradient(135deg,#f2d77a,#a8741a 45%,#f2d77a 60%,#7a5410);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.frame div{padding:8px;background:#120a12;box-shadow:inset 0 0 0 2px #a8741a}
+.frame img{width:100%;max-height:580px;object-fit:contain;display:block;background:#120a12}
+.meta{color:var(--dim);font-style:italic;font-size:17px}
+.era-tag{display:inline-block;font:500 12px "Cinzel",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--a);border:1px solid var(--a);padding:3px 10px;margin-bottom:10px}
+.txt h2{font:700 28px/1.2 "Cinzel",Georgia,serif;margin:4px 0 8px;color:var(--gold2)}
+.fact{position:relative;margin:18px 0;padding:14px 18px 14px 22px;background:rgba(212,175,55,.09);border:1px solid rgba(212,175,55,.45);border-left:5px solid var(--a)}
+.fact small{display:block;font:700 12px "Cinzel",serif;letter-spacing:.25em;text-transform:uppercase;color:var(--a);margin-bottom:2px}
+.txt h3{font:700 13px "Cinzel",serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:20px 0 4px;display:flex;align-items:center;gap:10px}
+.txt h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.txt p{margin:6px 0}a{color:var(--gold2)}
+.note{text-align:center;color:var(--dim);font-size:15px;margin-top:34px;font-style:italic}.msg{padding:40px;text-align:center;color:var(--dim);font-style:italic}
+</style></head><body><div class="wrap">
+<header><div class="crest">♛</div><h1>Art of the Day</h1><div class="rule">✦</div><p class="sub">Choose an era to receive today's masterpiece, a curious fact and its story. One work each day, a new one at dawn.</p></header>
+<div class="eras" id="eras"></div><div id="out"></div>
+<div class="rule">✦ ❖ ✦</div><p class="note">Artworks and data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>. Background text: Wikipedia.</p>
+</div>
+<script>
+const MET="https://collectionapi.metmuseum.org/public/collection/v1";
+const ERAS=[
+ {id:"ren",name:"Renaissance",sub:"Europe, 1400–1600",q:"departmentId=11&dateBegin=1400&dateEnd=1600&q=painting",wiki:"Renaissance",
+  blurb:"The Renaissance revived classical ideas, and painters learned linear perspective and oil technique to make scenes feel real."},
+ {id:"song",name:"Song dynasty",sub:"China, 960–1279",q:"departmentId=6&dateBegin=960&dateEnd=1279&geoLocation=China&medium=Paintings&q=painting",wiki:"Song_dynasty",
+  blurb:"Song painters made landscape the highest art form, using ink, mist and empty space to suggest vast distance."},
+ {id:"ming",name:"Ming dynasty",sub:"China, 1368–1644",q:"departmentId=6&dateBegin=1368&dateEnd=1644&geoLocation=China&medium=Paintings&q=painting",wiki:"Ming_dynasty",
+  blurb:"Ming art ranged from court painting to scholar-artists who painted for themselves, mixing poetry, calligraphy and image."},
+ {id:"qing",name:"Qing dynasty",sub:"China, 1644–1912",q:"departmentId=6&dateBegin=1644&dateEnd=1912&geoLocation=China&medium=Paintings&q=painting",wiki:"Qing_dynasty",
+  blurb:"Qing painting included orthodox landscape schools, bold individualists and a court style that absorbed European techniques."}];
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+$("#eras").innerHTML=ERAS.map(e=>`<button class="era" data-id="${e.id}"><i>❖</i><b>${e.name}</b><span>${e.sub}</span></button>`).join("");
+$("#eras").onclick=e=>{const b=e.target.closest(".era");if(b)show(b.dataset.id)};
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function wiki(t){try{const r=await j("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));return r.type==="standard"?r:null}catch{return null}}
+function facts(o,era){
+  const f=[],yr=new Date().getFullYear();
+  if(o.objectEndDate)f.push(`This work is roughly ${yr-o.objectEndDate} years old.`);
+  if(o.medium)f.push(`It is made with ${o.medium.toLowerCase()}.`);
+  if(o.dimensions)f.push(`Size: ${o.dimensions}.`);
+  if(o.creditLine)f.push(`It came to the museum as: ${o.creditLine}.`);
+  if(o.artistDisplayName===""&&o.culture)f.push(`The artist is not named in the record, so it is attributed to ${o.culture} culture.`);
+  const k=hash(today()+o.objectID)%Math.max(f.length,1);return f[k]||era.blurb}
+async function show(id){
+  const era=ERAS.find(e=>e.id===id);document.querySelectorAll(".era").forEach(b=>b.classList.toggle("on",b.dataset.id===id));document.body.className="t-"+id;
+  $("#out").innerHTML='<div class="msg">Choosing today\'s artwork…</div>';
+  try{
+    const res=await j(MET+".1/search?hasImages=true&isPublicDomain=true&limit=1000&"+era.q);
+    const ids=(res.objectIDs||[]).slice().sort((a,b)=>a-b);if(!ids.length)throw 0;
+    let start=hash(today()+id)%ids.length,o=null;
+    for(let i=0;i<8&&!o;i++){try{const d=await j(MET+"/objects/"+ids[(start+i)%ids.length]);if(d.primaryImageSmall&&d.title)o=d}catch{}}
+    if(!o)throw 0;
+    const a=o.artistDisplayName,w=(a&&await wiki(a))||await wiki(era.wiki);
+    const who=a?esc(a):"Unknown artist",bio=o.artistDisplayBio?` (${esc(o.artistDisplayBio)})`:"";
+    $("#out").innerHTML=`<div class="card"><div class="frame"><div><img src="${esc(o.primaryImageSmall)}" alt="${esc(o.title)}"></div></div><div class="txt">
+     <span class="era-tag">${esc(era.name)} · ${esc(today())}</span><h2>${esc(o.title)}</h2>
+     <div class="meta">${who}${bio}<br>${esc(o.objectDate||"")}${o.culture?" · "+esc(o.culture):""}</div>
+     <div class="fact"><small>Fun fact</small>${esc(facts(o,era))}</div>
+     <h3>About the era</h3><p>${esc(era.blurb)}</p>
+     ${w?`<h3>Background${a&&w.title===a?" on "+esc(a):""}</h3><p>${esc(w.extract)}</p><a href="${esc(w.content_urls.desktop.page)}" target="_blank" rel="noopener">Read more on Wikipedia</a>`:""}
+     <p><a href="${esc(o.objectURL)}" target="_blank" rel="noopener">See it at the Met</a></p></div></div>`;
+  }catch(e){$("#out").innerHTML='<div class="msg">Could not load today\'s artwork. Check your connection and try again.</div>'}}
+if(ERAS.some(e=>e.id===location.hash.slice(1)))show(location.hash.slice(1));
+</script></body></html>

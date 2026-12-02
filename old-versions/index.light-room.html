@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art of the Day · The Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f2d77a;--ink:#f3e6c8;--dim:#c9b68a;--wall:#5a1a24;--wall2:#3a0f18;--trim:#d4af37;--floor1:#e9dcc0;--floor2:#2a1c14;--glow:rgba(255,190,90,.35)}
+body.t-ren{--wall:#5a1a24;--wall2:#3a0f18;--floor1:#e9dcc0;--floor2:#3a2a24}
+body.t-song{--wall:#5d7f75;--wall2:#3a554d;--floor1:#6b4a2e;--floor2:#4e331d;--trim:#e8d9a8}
+body.t-ming{--wall:#8f2118;--wall2:#5c130e;--floor1:#4a2a18;--floor2:#321a0e;--trim:#e0b33a}
+body.t-qing{--wall:#b88a1c;--wall2:#7d5a0e;--floor1:#3b2a45;--floor2:#251a2e;--trim:#7a1f2a}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#3d2040,#150b14 70%) fixed}
+.wrap{position:relative;max-width:1100px;margin:auto;padding:26px 20px 40px}
+header{text-align:center}.crest{font-size:28px;color:var(--gold);letter-spacing:14px}
+h1{font:700 clamp(30px,6vw,52px)/1.1 "Cinzel Decorative","Cinzel",Georgia,serif;margin:4px 0;color:var(--gold2);text-shadow:0 2px 0 #5b3a10,0 0 24px rgba(212,175,55,.35)}
+.sub{margin:6px auto 0;max-width:560px;color:var(--dim);font-style:italic;font-size:20px}
+.rule{display:flex;align-items:center;gap:14px;color:var(--gold);margin:14px auto;max-width:520px}
+.rule:before,.rule:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#hall{perspective:1200px;margin-top:14px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;transform-style:preserve-3d;transform:rotateX(8deg)}
+@media(max-width:760px){.doors{grid-template-columns:repeat(2,1fr)}}
+.door{position:relative;height:330px;cursor:pointer;border:0;padding:0;background:none;color:inherit;font:inherit;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:bob 5s ease-in-out infinite}
+.door:nth-child(2){animation-delay:-1.2s}.door:nth-child(3){animation-delay:-2.4s}.door:nth-child(4){animation-delay:-3.6s}
+@keyframes bob{50%{translate:0 -6px}}
+.door:hover{transform:translateZ(60px) rotateY(var(--tilt,0deg)) scale(1.04);animation-play-state:paused}
+.arch{position:absolute;inset:0;border-radius:50% 50% 6px 6px/28% 28% 6px 6px;border:4px double var(--gold);overflow:hidden;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 18px 40px rgba(0,0,0,.65),inset 0 0 50px rgba(0,0,0,.55)}
+.door[data-id=ren]{--c1:#7a2430;--c2:#2d0d14}.door[data-id=song]{--c1:#7fa89b;--c2:#2f4a42}.door[data-id=ming]{--c1:#b8301f;--c2:#4a0e09}.door[data-id=qing]{--c1:#d9a826;--c2:#6b4a08}
+.arch:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,230,160,.55),transparent 60%);opacity:0;transition:.4s}
+.door:hover .arch:after{opacity:1}
+.door .num{position:absolute;top:34px;left:0;right:0;text-align:center;font:700 34px "Cinzel Decorative",serif;color:var(--gold2);text-shadow:0 0 14px rgba(0,0,0,.7)}
+.door .lbl{position:absolute;bottom:22px;left:0;right:0;text-align:center;padding:0 8px}
+.door b{display:block;font:700 18px "Cinzel",serif;letter-spacing:.06em;color:var(--gold2)}.door span{font-style:italic;color:#f3e6c8}
+.door .knob{position:absolute;right:16%;top:58%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3b0,#a8741a);box-shadow:0 0 8px var(--gold)}
+#gallery{display:none}
+.back{position:absolute;z-index:5;top:10px;left:10px;font:700 13px "Cinzel",serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold2);background:rgba(20,10,20,.7);border:1px solid var(--gold);padding:8px 14px;cursor:pointer}
+.back:hover{background:var(--gold);color:#2a1626}
+.stage{position:relative;perspective:1300px;height:min(78vh,720px);min-height:560px;margin-top:6px;overflow:hidden;border:3px double var(--gold);box-shadow:0 20px 60px #000}
+.box{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .15s ease-out}
+.wall{position:absolute;left:0;right:0;top:0;bottom:30%;background:radial-gradient(ellipse at 50% 55%,var(--glow),transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 6c8 10 8 20 0 30-8-10-8-20 0-30zM40 44c8 10 8 20 0 30-8-10-8-20 0-30zM6 40c10-8 20-8 30 0-10 8-20 8-30 0zM44 40c10-8 20-8 30 0-10 8-20 8-30 0z' fill='none' stroke='rgba(255,230,160,.16)' stroke-width='1.5'/%3E%3C/svg%3E"),linear-gradient(var(--wall),var(--wall2));box-shadow:inset 0 0 160px rgba(0,0,0,.65)}
+.wall:before{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(var(--wall2),#150a0c);border-top:4px solid var(--trim)}
+.floor{position:absolute;left:-30%;right:-30%;top:70%;height:130%;transform-origin:top;transform:rotateX(-62deg);background:conic-gradient(var(--floor1) 25%,var(--floor2) 0 50%,var(--floor1) 0 75%,var(--floor2) 0) 0 0/110px 110px}
+body.t-ming .floor,body.t-song .floor{background:repeating-linear-gradient(90deg,var(--floor1) 0 70px,var(--floor2) 70px 74px)}
+.floor:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#150a0c,transparent 40%)}
+.col{position:absolute;bottom:30%;width:70px;height:78%;background:linear-gradient(90deg,#00000066,#ffffff22 30%,#ffffff33 50%,#00000066);border-top:14px solid var(--trim);border-bottom:14px solid var(--trim);transform:translateZ(60px)}
+.col.l{left:3%}.col.r{right:3%}
+body.t-ming .col,body.t-qing .col{background:linear-gradient(90deg,#00000088,#ff3a1f55 40%,#00000088)}
+.lantern{position:absolute;top:0;width:54px;height:76px;transform-origin:top;animation:sway 4s ease-in-out infinite;background:radial-gradient(circle at 50% 50%,#ffdf8a,#e6532e 70%);border-radius:45%;box-shadow:0 0 40px 10px rgba(255,170,60,.55)}
+.lantern:before{content:"";position:absolute;left:50%;top:-40px;width:2px;height:40px;background:var(--gold)}
+.lantern.a{left:20%}.lantern.b{right:20%;animation-delay:-2s}
+@keyframes sway{50%{transform:rotate(5deg)}0%,100%{transform:rotate(-5deg)}}
+.hang{position:absolute;left:50%;top:6%;width:min(380px,84%);height:min(470px,58%);transform:translateX(-50%) translateZ(110px);perspective:1400px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.65))}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.8,.2,1);cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.frame{height:100%;padding:16px;background:linear-gradient(135deg,#f2d77a,#a8741a 45%,#f2d77a 60%,#7a5410);display:flex}
+.frame div{flex:1;padding:8px;background:#120a12;box-shadow:inset 0 0 0 2px #a8741a;display:flex;min-height:0}
+.frame img{width:100%;height:100%;object-fit:contain}
+.parch{transform:rotateY(180deg);overflow:auto;padding:22px 24px;color:#3a2410;background:radial-gradient(ellipse at 20% 10%,#f6e7c3,#e0c68e 70%,#c9a86a);border:6px double #7a5410;box-shadow:inset 0 0 50px rgba(120,70,10,.45)}
+.parch h2{font:700 20px/1.2 "Cinzel",serif;margin:0 0 4px;color:#5a3406}.parch .meta{font-style:italic;color:#6b4a22;font-size:16px}
+.parch small{display:block;font:700 11px "Cinzel",serif;letter-spacing:.25em;text-transform:uppercase;color:#8a1f1f;margin:12px 0 2px}
+.parch p{margin:3px 0;font-size:17px;line-height:1.4}.parch a{color:#8a1f1f}
+.plaque{position:absolute;left:50%;top:calc(6% + min(470px,58%) + 26px);transform:translateX(-50%) translateZ(112px);width:min(330px,80%);text-align:center;background:linear-gradient(135deg,#e8c766,#9a6b12);color:#2a1606;padding:8px 10px;border:2px solid #5b3a10;box-shadow:0 6px 14px rgba(0,0,0,.6);font:700 13px "Cinzel",serif}
+.plaque i{display:block;font:italic 500 14px "Cormorant Garamond",serif}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;z-index:4;font:700 12px "Cinzel",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);text-shadow:0 2px 6px #000;background:rgba(15,8,15,.75);width:max-content;margin:0 auto;padding:5px 14px;border:1px solid var(--gold);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.msg{padding:60px;text-align:center;color:var(--dim);font-style:italic}
+.note{text-align:center;color:var(--dim);font-size:15px;margin-top:22px;font-style:italic}a{color:var(--gold2)}
+.floor,.col,.lantern{display:none}
+.wall{bottom:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,200,120,.22),transparent 65%),linear-gradient(var(--wall2),#150a0c);box-shadow:none}
+.wall:before{display:none}
+.door{animation:none}.door .knob{display:none}.doors{transform:none}.door{height:260px}
+.hang{top:8%}.plaque{top:calc(8% + min(470px,58%) + 26px)}
+.stage{height:min(74vh,660px)}.hint{animation:none}
+h1{text-shadow:none}.crest{display:none}
+body{background:radial-gradient(ellipse at 50% 0%,#fffaf0,#f1e3c4 75%) fixed;color:#3a2410}
+:root{--gold:#a8741a;--gold2:#7a4a0c;--dim:#6b4a22;--ink:#3a2410}
+h1{color:#7a1f2a;text-shadow:0 1px 0 #fff3d6}.sub,.note{color:#6b4a22}a{color:#8a1f1f}
+.rule{color:#a8741a}
+.door{height:270px}.door b{color:#fff3d6}.door span{color:#fff8e6}.door .num{color:#fff3d6}
+.arch{border-color:#a8741a;box-shadow:0 12px 26px rgba(90,50,10,.35),inset 0 0 40px rgba(0,0,0,.18)}
+.door[data-id=ren]{--c1:#b8485a;--c2:#7a2430}.door[data-id=song]{--c1:#9cc4b6;--c2:#5f8f81}.door[data-id=ming]{--c1:#e0553f;--c2:#a82a1a}.door[data-id=qing]{--c1:#f2c84b;--c2:#c18d14}
+.stage{border-color:#a8741a;box-shadow:0 12px 30px rgba(90,50,10,.3)}
+.wall{background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.55),transparent 70%),linear-gradient(var(--w1),var(--w2))}
+body.t-ren{--w1:#e9c9c0;--w2:#d3a39a}body.t-song{--w1:#cfe3da;--w2:#a9c9bc}body.t-ming{--w1:#f0c2b0;--w2:#dc8f78}body.t-qing{--w1:#f7e2a0;--w2:#e3c067}
+.back{background:#fff3d6;color:#7a1f2a;border-color:#a8741a}.back:hover{background:#a8741a;color:#fff}
+.hint{background:#fff3d6;color:#7a1f2a;text-shadow:none}
+.frame div{background:#f5ecd6}.frame img{background:#f5ecd6}
+</style></head><body><div class="wrap">
+<header><div class="crest">♛</div><h1>Art of the Day</h1><div class="rule">✦</div>
+<p class="sub" id="sub">Four doors lead to four ages. Step through one to meet today's masterpiece.</p></header>
+<div id="hall"><div class="doors" id="doors"></div></div>
+<div id="gallery"><div class="stage" id="stage"><button class="back" id="back">← Leave the room</button><div class="box" id="box"></div><div class="hint" id="hint"></div></div></div>
+<div class="rule">✦ ❖ ✦</div>
+<p class="note">Artworks and data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>. Background text: Wikipedia.</p>
+</div>
+<script>
+
+const MET="https://collectionapi.metmuseum.org/public/collection/v1";
+const ERAS=[
+ {id:"ren",door:"I",name:"Renaissance",sub:"Europe, 1400–1600",q:"departmentId=11&dateBegin=1400&dateEnd=1600&q=painting",wiki:"Renaissance",
+  blurb:"The Renaissance revived classical ideas, and painters learned linear perspective and oil technique to make scenes feel real."},
+ {id:"song",door:"II",name:"Song dynasty",sub:"China, 960–1279",q:"departmentId=6&dateBegin=960&dateEnd=1279&geoLocation=China&medium=Paintings&q=painting",wiki:"Song_dynasty",
+  blurb:"Song painters made landscape the highest art form, using ink, mist and empty space to suggest vast distance."},
+ {id:"ming",door:"III",name:"Ming dynasty",sub:"China, 1368–1644",q:"departmentId=6&dateBegin=1368&dateEnd=1644&geoLocation=China&medium=Paintings&q=painting",wiki:"Ming_dynasty",
+  blurb:"Ming art ranged from court painting to scholar-artists who painted for themselves, mixing poetry, calligraphy and image."},
+ {id:"qing",door:"IV",name:"Qing dynasty",sub:"China, 1644–1912",q:"departmentId=6&dateBegin=1644&dateEnd=1912&geoLocation=China&medium=Paintings&q=painting",wiki:"Qing_dynasty",
+  blurb:"Qing painting included orthodox landscape schools, bold individualists and a court style that absorbed European techniques."}];
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function wiki(t){try{const r=await j("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));return r.type==="standard"?r:null}catch{return null}}
+function facts(o,era){
+  const f=[],yr=new Date().getFullYear();
+  if(o.objectEndDate)f.push(`This work is roughly ${yr-o.objectEndDate} years old.`);
+  if(o.medium)f.push(`It is made with ${o.medium.toLowerCase()}.`);
+  if(o.dimensions)f.push(`Size: ${o.dimensions}.`);
+  if(o.creditLine)f.push(`It came to the museum as: ${o.creditLine}.`);
+  if(o.artistDisplayName===""&&o.culture)f.push(`The artist is not named in the record, so it is attributed to ${o.culture} culture.`);
+  const k=hash(today()+o.objectID)%Math.max(f.length,1);return f[k]||era.blurb}
+$("#doors").innerHTML=ERAS.map((e,i)=>`<button class="door" data-id="${e.id}" style="--tilt:${(i-1.5)*-7}deg"><div class="arch"><div class="num">${e.door}</div><div class="knob"></div><div class="lbl"><b>${e.name}</b><span>${e.sub}</span></div></div></button>`).join("");
+$("#doors").onclick=e=>{const b=e.target.closest(".door");if(b)show(b.dataset.id)};
+$("#back").onclick=()=>{$("#gallery").style.display="none";$("#hall").style.display="";$("#sub").style.display="";document.body.className="";history.replaceState(null,"",location.pathname)};
+$("#stage").addEventListener("mousemove",e=>{const r=$("#stage").getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$("#box").style.transform=`rotateY(${x*14}deg) rotateX(${-y*6}deg)`});
+$("#stage").addEventListener("mouseleave",()=>$("#box").style.transform="");
+function room(era,inner){return `<div class="floor"></div><div class="wall"></div>${era.id!=="ren"?'<div class="lantern a"></div><div class="lantern b"></div>':''}<div class="col l"></div><div class="col r"></div>${inner}`}
+async function show(id){
+  const era=ERAS.find(e=>e.id===id);document.body.className="t-"+id;
+  $("#hall").style.display="none";$("#sub").style.display="none";$("#gallery").style.display="block";$("#hint").textContent="";
+  $("#box").innerHTML=room(era,'<div class="msg" style="position:relative;top:40%">Hanging today\'s masterpiece…</div>');
+  try{
+    const res=await j(MET+".1/search?hasImages=true&isPublicDomain=true&limit=1000&"+era.q);
+    const ids=(res.objectIDs||[]).slice().sort((a,b)=>a-b);if(!ids.length)throw 0;
+    let start=hash(today()+id)%ids.length,o=null;
+    for(let i=0;i<8&&!o;i++){try{const d=await j(MET+"/objects/"+ids[(start+i)%ids.length]);if(d.primaryImageSmall&&d.title)o=d}catch{}}
+    if(!o)throw 0;
+    const a=o.artistDisplayName,w=(a&&await wiki(a))||await wiki(era.wiki);
+    const who=a?esc(a):"Unknown artist",bio=o.artistDisplayBio?` (${esc(o.artistDisplayBio)})`:"";
+    $("#box").innerHTML=room(era,`<div class="hang"><div class="flip" id="flip">
+      <div class="face"><div class="frame"><div><img src="${esc(o.primaryImageSmall)}" alt="${esc(o.title)}"></div></div></div>
+      <div class="face parch"><h2>${esc(o.title)}</h2><div class="meta">${who}${bio}<br>${esc(o.objectDate||"")}${o.culture?" · "+esc(o.culture):""}</div>
+       <small>Fun fact</small><p>${esc(facts(o,era))}</p><small>About the era</small><p>${esc(era.blurb)}</p>
+       ${w?`<small>Background</small><p>${esc(w.extract)}</p><p><a href="${esc(w.content_urls.desktop.page)}" target="_blank" rel="noopener">Wikipedia</a> · `:"<p>"}<a href="${esc(o.objectURL)}" target="_blank" rel="noopener">See it at the Met</a></p></div></div></div>
+      <div class="plaque">${esc(o.title.length>60?o.title.slice(0,57)+"…":o.title)}<i>${who} · ${esc(o.objectDate||"")}</i></div>`);
+    $("#hint").textContent="✦ Click the painting to turn it over ✦";
+    $("#flip").onclick=()=>{const f=$("#flip");f.classList.toggle("on");$("#hint").textContent=f.classList.contains("on")?"✦ Click the parchment to turn it back ✦":"✦ Click the painting to turn it over ✦"};
+    if(location.hash.includes("flip"))$("#flip").click();
+  }catch(e){$("#box").innerHTML=room(era,'<div class="msg" style="position:relative;top:40%">Could not load today\'s artwork. Check your connection and try again.</div>')}}
+{const h=location.hash.slice(1).split("-")[0];if(ERAS.some(e=>e.id===h))show(h)}
+</script></body></html>

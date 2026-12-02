@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Art of the Day · design options</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;transition:background .3s}
+.wrap{max-width:980px;margin:auto;padding:24px 20px 50px}
+.switch{display:flex;gap:8px;justify-content:center;margin-bottom:18px;font:600 12px system-ui,sans-serif}
+.switch button{padding:6px 12px;border:1px solid #888;background:#fff;border-radius:99px;cursor:pointer}.switch button.on{background:#222;color:#fff;border-color:#222}
+.card{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:720px){.card{grid-template-columns:1fr}}
+.card img{width:100%;max-height:560px;object-fit:contain;display:block}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.era{cursor:pointer;font:inherit;text-align:left;color:inherit}
+.fact small{display:block}.txt a{color:inherit}.msg{padding:30px;text-align:center;opacity:.7}.note{font-size:13px;opacity:.65;margin-top:28px}
+/* ---------- A: Quiet museum ---------- */
+body.d-a{background:#fafaf7;color:#1c1c1c;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+.d-a h1{font:300 44px/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;margin:10px 0 4px}.d-a .sub{color:#666;margin:0 0 28px}
+.d-a .era{background:#fff;border:1px solid #ddd;padding:18px;transition:.2s}.d-a .era:hover,.d-a .era.on{border-color:#111;box-shadow:0 0 0 1px #111}
+.d-a .era b{display:block;font-weight:600}.d-a .era span{font-size:13px;color:#777}.d-a #out{margin-top:36px}
+.d-a .card img{box-shadow:0 8px 30px rgba(0,0,0,.15)}.d-a .txt h2{font:400 28px/1.2 Georgia,serif;margin:0 0 4px}.d-a .meta{color:#777;font-size:14px}
+.d-a .fact{margin:20px 0;padding:14px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}.d-a .fact small,.d-a .txt h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#999;margin:14px 0 4px;font-weight:600}
+/* ---------- B: Illuminated manuscript ---------- */
+body.d-b{background:#f3e6c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");color:#2d1b0b;font-family:"IM Fell English","Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.6}
+.d-b .wrap{border:3px double #7a1f1f;margin-top:18px;padding:30px;background:rgba(255,248,226,.55)}
+.d-b h1{font:400 clamp(34px,6vw,54px)/1.1 "IM Fell English SC","IM Fell English",serif;text-align:center;margin:0;color:#7a1f1f}.d-b .sub{text-align:center;font-style:italic;margin:6px 0 24px}
+.d-b .era{background:#fff6dc;border:2px solid #7a1f1f;padding:16px;text-align:center}.d-b .era:hover,.d-b .era.on{background:#7a1f1f;color:#fff6dc}
+.d-b .era b{display:block;font-size:20px}.d-b .era span{font-style:italic;font-size:15px}.d-b #out{margin-top:30px}
+.d-b .card img{border:6px solid #fff6dc;outline:2px solid #7a1f1f;box-shadow:0 8px 18px rgba(80,40,0,.35)}
+.d-b .txt h2{font-size:30px;margin:0;color:#7a1f1f}.d-b .meta{font-style:italic}
+.d-b .fact{margin:18px 0;padding:10px 14px;background:rgba(122,31,31,.08);border-left:4px solid #7a1f1f}.d-b .fact small,.d-b .txt h3{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:#7a1f1f;margin:14px 0 4px}
+.d-b .txt p:first-of-type:first-letter{}
+/* ---------- C: Bold poster ---------- */
+body.d-c{background:#ffe9a8;color:#16110a;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+.d-c h1{font:900 clamp(40px,9vw,84px)/.95 "Arial Black",Arial,sans-serif;text-transform:uppercase;margin:6px 0;letter-spacing:-.03em}.d-c .sub{font:600 17px Arial,sans-serif;margin:0 0 22px}
+.d-c .era{border:4px solid #16110a;background:#fff;padding:16px;box-shadow:6px 6px 0 #16110a;transition:.12s}.d-c .era:nth-child(1){background:#ff8a7a}.d-c .era:nth-child(2){background:#9fe0c8}.d-c .era:nth-child(3){background:#ff5a3c;color:#fff}.d-c .era:nth-child(4){background:#ffd23f}
+.d-c .era:hover,.d-c .era.on{transform:translate(4px,4px);box-shadow:2px 2px 0 #16110a}.d-c .era b{display:block;font-size:20px;text-transform:uppercase}.d-c .era span{font:600 13px Arial,sans-serif}.d-c #out{margin-top:34px}
+.d-c .card{background:#fff;border:4px solid #16110a;box-shadow:10px 10px 0 #16110a;padding:20px}.d-c .card img{border:4px solid #16110a}
+.d-c .txt h2{font:900 30px/1.05 "Arial Black",Arial,sans-serif;text-transform:uppercase;margin:0 0 6px}.d-c .meta{font:600 14px Arial,sans-serif}
+.d-c .fact{margin:16px 0;padding:12px 14px;background:#ffd23f;border:3px solid #16110a}.d-c .fact small,.d-c .txt h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:14px 0 4px}.d-c .txt p,.d-c .fact{font-family:Arial,sans-serif;font-weight:500}
+
+body.lock{overflow:hidden}
+.page{position:fixed;inset:0;z-index:50;overflow:auto;transform:translateY(100%);opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,visibility 0s .55s}
+.page.open{transform:none;opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.page .inner{max-width:1050px;margin:auto;padding:70px 24px 60px}
+.page .close{position:fixed;top:14px;left:14px;z-index:2;padding:9px 16px;cursor:pointer;font:700 13px system-ui,sans-serif;border:2px solid currentColor;background:inherit;color:inherit}
+.page .eyebrow{font:700 12px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;opacity:.65}
+.page h2.big{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:6px 0 22px}
+.page .card{grid-template-columns:1.1fr 1fr;align-items:start}.page .pic img{max-height:80vh}
+.page dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:6px 0;font-size:.92em}.page dt{opacity:.6;font-weight:700}.page dd{margin:0}
+.page .tags span{display:inline-block;border:1px solid currentColor;padding:2px 10px;margin:0 6px 6px 0;font-size:.85em;opacity:.8}
+.page.d-a{background:#fafaf7;color:#1c1c1c;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}.page.d-a .close{background:#fff}
+.page.d-b{background:#f3e6c4;color:#2d1b0b;font-family:"IM Fell English","Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.6}.page.d-b .close{background:#fff6dc;color:#7a1f1f}.page.d-b h2.big{color:#7a1f1f;font-weight:400}
+.page.d-c{background:#ffe9a8;color:#16110a;font-family:Arial,sans-serif;font-size:16px;line-height:1.5}.page.d-c h2.big{font-family:"Arial Black",Arial;text-transform:uppercase}.page.d-c .close{background:#fff}.page.d-c .pic img{border:4px solid #16110a}.page.d-c dt{font-weight:800}
+@media(max-width:720px){.page .card{grid-template-columns:1fr}}
+</style></head><body class="d-a"><div class="wrap">
+<div class="switch" id="sw"><button data-d="a" class="on">A · Quiet museum</button><button data-d="b">B · Illuminated manuscript</button><button data-d="c">C · Bold poster</button></div>
+<h1 id="ttl">Art of the Day</h1><p class="sub">Pick an era to see today's artwork, a fun fact and some background.</p>
+<div class="eras" id="eras"></div><div id="out"></div><div id="page" class="page"></div>
+<p class="note">Artworks and data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>.</p></div>
+<script>
+
+const MET="https://collectionapi.metmuseum.org/public/collection/v1";
+const ERAS=[
+ {id:"ren",name:"Renaissance",sub:"Europe, 1400–1600",q:"departmentId=11&dateBegin=1400&dateEnd=1600&q=painting",wiki:"Renaissance",
+  blurb:"The Renaissance revived classical ideas, and painters learned linear perspective and oil technique to make scenes feel real."},
+ {id:"song",name:"Song dynasty",sub:"China, 960–1279",q:"departmentId=6&dateBegin=960&dateEnd=1279&geoLocation=China&medium=Paintings&q=painting",wiki:"Song_dynasty",
+  blurb:"Song painters made landscape the highest art form, using ink, mist and empty space to suggest vast distance."},
+ {id:"ming",name:"Ming dynasty",sub:"China, 1368–1644",q:"departmentId=6&dateBegin=1368&dateEnd=1644&geoLocation=China&medium=Paintings&q=painting",wiki:"Ming_dynasty",
+  blurb:"Ming art ranged from court painting to scholar-artists who painted for themselves, mixing poetry, calligraphy and image."},
+ {id:"qing",name:"Qing dynasty",sub:"China, 1644–1912",q:"departmentId=6&dateBegin=1644&dateEnd=1912&geoLocation=China&medium=Paintings&q=painting",wiki:"Qing_dynasty",
+  blurb:"Qing painting included orthodox landscape schools, bold individualists and a court style that absorbed European techniques."}];
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+$("#eras").innerHTML=ERAS.map(e=>`<button class="era" data-id="${e.id}"><b>${e.name}</b><span>${e.sub}</span></button>`).join("");
+$("#eras").onclick=e=>{const b=e.target.closest(".era");if(b)show(b.dataset.id)};
+$("#sw").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.body.className="d-"+b.dataset.d;$("#page").className=$("#page").className.replace(/d-\w/,"d-"+b.dataset.d);document.querySelectorAll("#sw button").forEach(x=>x.classList.toggle("on",x===b))};
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+function facts(o,era){
+  const f=[],yr=new Date().getFullYear();
+  if(o.objectEndDate)f.push(`This work is roughly ${yr-o.objectEndDate} years old.`);
+  if(o.medium)f.push(`It is made with ${o.medium.toLowerCase()}.`);
+  if(o.dimensions)f.push(`Size: ${o.dimensions}.`);
+  if(o.creditLine)f.push(`It came to the museum as: ${o.creditLine}.`);
+  if(o.artistDisplayName===""&&o.culture)f.push(`The artist is not named in the record, so it is attributed to ${o.culture} culture.`);
+  const k=hash(today()+o.objectID)%Math.max(f.length,1);return f[k]||era.blurb}
+function closePage(){$('#page').classList.remove('open');document.body.classList.remove('lock')}
+async function show(id){
+  const era=ERAS.find(e=>e.id===id);document.querySelectorAll(".era").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  $("#out").innerHTML='<div class="msg">Choosing today\'s artwork…</div>';
+  try{
+    const res=await j(MET+".1/search?hasImages=true&isPublicDomain=true&limit=1000&"+era.q);
+    const ids=(res.objectIDs||[]).slice().sort((a,b)=>a-b);if(!ids.length)throw 0;
+    let start=hash(today()+id)%ids.length,o=null;
+    for(let i=0;i<8&&!o;i++){try{const d=await j(MET+"/objects/"+ids[(start+i)%ids.length]);if(d.primaryImageSmall&&d.title)o=d}catch{}}
+    if(!o)throw 0;
+    const a=o.artistDisplayName;
+    const who=a?esc(a):"Unknown artist",bio=o.artistDisplayBio?` (${esc(o.artistDisplayBio)})`:"";
+    const tags=(o.tags||[]).map(t=>t.term).slice(0,8);
+    const rows=[["Artist",a?a+(o.artistDisplayBio?" ("+o.artistDisplayBio+")":""):"Unknown artist"],["Date",o.objectDate],["Culture / period",[o.culture,o.period,o.dynasty].filter(Boolean).join(" · ")],["Medium",o.medium],["Size",o.dimensions],["Classification",o.classification],["Department",o.department],["How the museum got it",o.creditLine]].filter(r=>r[1]);
+    $("#out").innerHTML="";
+    const pg=$("#page");pg.className="page d-"+document.body.className.slice(2);
+    pg.innerHTML=`<button class="close" id="close">← Back to eras</button><div class="inner"><div class="eyebrow">${esc(era.name)} · ${esc(era.sub)} · ${esc(today())}</div><h2 class="big">${esc(o.title)}</h2>
+     <div class="card"><div class="pic"><img src="${esc(o.primaryImage||o.primaryImageSmall)}" alt="${esc(o.title)}"></div><div class="txt">
+      <div class="fact"><small>Fact of the day</small>${esc(facts(o,era))}</div>
+      <h3>About the era</h3><p>${esc(era.blurb)}</p>
+      <h3>About this work</h3><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+      ${tags.length?`<h3>Subjects</h3><p class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</p>`:""}
+      <p><a href="${esc(o.objectURL)}" target="_blank" rel="noopener">See it at the Met</a></p></div></div></div>`;
+    document.body.classList.add("lock");pg.classList.add("open");pg.scrollTop=0;
+    $("#close").onclick=closePage;
+  }catch(e){$("#out").innerHTML='<div class="msg">Could not load today\'s artwork. Check your connection and try again.</div>'}}
+{const q=new URLSearchParams(location.hash.slice(1));if(q.get("d"))document.body.className="d-"+q.get("d");if(q.get("e"))show(q.get("e"))}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePage()});
+</script></body></html>
