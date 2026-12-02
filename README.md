@@ -1,7 +1,7 @@
 # Art of the Day
 
 A small web page that sends you a "letter from the gallery" each day. Pick an age
-(Renaissance, Song, Ming or Qing dynasty), watch a wax-sealed envelope open, and
+(Renaissance, Baroque, Impressionism, Song, Ming, Qing or Edo Japan), watch a wax-sealed envelope open, and
 read about one painting chosen for that day.
 
 - One painting per era per day (the same all day, a new one tomorrow).
