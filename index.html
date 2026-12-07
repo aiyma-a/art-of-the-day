@@ -179,24 +179,40 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 .hlist summary{cursor:pointer;padding:8px 0;font-size:18px;color:#4a2610}
 .hlist summary small{opacity:.7;font-style:italic;margin-left:6px}
 .hlist details p{margin:0 0 10px;font-size:17px;line-height:1.6}
+
+.tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;margin:0 -22px 10px;padding:10px 12px;background:rgba(220,194,154,.92);backdrop-filter:blur(4px);border-bottom:1px solid rgba(107,58,26,.35)}
+.why{max-width:640px;margin:0 auto 18px;text-align:left}.why p{margin:0 0 .9em;font-size:19px;line-height:1.65}
+.vt{font:400 34px "IM Fell English SC",serif;color:#6b3a1a;text-align:center;margin:6px 0 4px}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:6px 0 10px}
+.door{font:inherit;cursor:pointer;text-align:center;color:#4a2610;background:rgba(255,248,230,.55);border:1px solid rgba(107,58,26,.5);border-radius:16px;padding:16px 26px;min-width:230px;box-shadow:0 2px 0 rgba(107,58,26,.15)}
+.door:hover{background:rgba(255,248,230,.85)}
+.door span{display:block;font:400 22px "IM Fell English SC",serif;letter-spacing:.08em}.door small{font-style:italic;opacity:.8}
 </style></head><body>
 <div class="wrap">
- <h1>Art of the Day</h1><p class="sub">A letter from the gallery arrives each day. Choose an age from anywhere in the world, and break the seal.</p>
- <div class="orn">✦ ❖ ✦</div>
- <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="tabArt" aria-selected="true" aria-controls="artView">Art</button><button role="tab" id="tabHist" aria-selected="false" aria-controls="histView">History</button></div>
- <div id="artView" role="tabpanel" aria-labelledby="tabArt">
- <div class="picker" id="eras"></div><p class="hintline">Tap a plate, or the painted panel, to open its letter.</p><div class="whenbar">Letter from <select id="when"></select></div>
- </div>
- <div id="histView" role="tabpanel" aria-labelledby="tabHist" hidden>
-  <section class="hist" id="hist" aria-labelledby="ht"></section>
-  <h2 class="hsec">Browse by region</h2><div class="regs" id="regs"></div>
-  <div class="hlist" id="hlist" aria-live="polite"></div>
- </div>
- <details class="about"><summary>Behind the letters</summary>
+ <nav class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="tabHome" aria-selected="true" aria-controls="homeView">Home</button><button role="tab" id="tabArt" aria-selected="false" aria-controls="artView">Art of the Day</button><button role="tab" id="tabHist" aria-selected="false" aria-controls="histView">History</button></nav>
+ <div id="homeView" role="tabpanel" aria-labelledby="tabHome">
+  <h1>Art of the Day</h1><p class="sub">A small daily habit for curious people: one artwork and one story from history, from every part of the world.</p>
+  <div class="orn">✦ ❖ ✦</div>
+  <section class="why">
+   <p>This site was made to turn curiosity about history and art into something you can do in two minutes a day. Most of us learn the story of the past from a few places and a few centuries, so here every day brings something from somewhere else: an ancient Egyptian statue, a Mughal miniature, a Korean moon jar, a voyage across the Pacific.</p>
+   <p>It has two parts. <b>Art of the Day</b> sends a letter from the gallery about a real artwork from an age you choose, with the story of that age and a fun fact. <b>History</b> offers a short story of the day, and lets you browse by region. Everything is free to read, the pictures come from museum open-access collections, and the writing was done by hand for this page.</p>
+  </section>
+  <div class="doors"><button class="door" data-go="art"><span>Art of the Day</span><small>Open a letter from the gallery</small></button><button class="door" data-go="history"><span>History</span><small>Today’s story, and stories by region</small></button></div>
+  <details class="about"><summary>Behind the letters</summary>
  <p>Each morning the gallery picks one work for every age. The choice depends only on the date, so everyone who opens the page that day receives the same letter, and the “Letter from” menu lets you reread the past week.</p>
  <p>The pictures and the facts about them (dates, materials, sizes) come from <a href="https://www.metmuseum.org/art/collection">The Metropolitan Museum of Art’s Open Access collection</a>, which is free to use. The essays and the “fact of the day” were written for this page,.</p>
  <p>The “History of the day” stories were written for this page, spread across every part of the world. Which events appear is the maker’s choice, so they are a starting point, not a complete history.</p>
  <p>A small project about history, art history and online media. If you find a mistake, please tell the maker.</p></details>
+ </div>
+ <div id="artView" role="tabpanel" aria-labelledby="tabArt" hidden>
+  <h2 class="vt">Art of the Day</h2><p class="sub">A letter from the gallery arrives each day. Choose an age from anywhere in the world, and break the seal.</p>
+  <div class="picker" id="eras"></div><p class="hintline">Tap a plate, or the painted panel, to open its letter.</p><div class="whenbar">Letter from <select id="when"></select></div>
+ </div>
+ <div id="histView" role="tabpanel" aria-labelledby="tabHist"  hidden>
+  <section class="hist" id="hist" aria-labelledby="ht"></section>
+  <h2 class="hsec">Browse by region</h2><div class="regs" id="regs"></div>
+  <div class="hlist" id="hlist" aria-live="polite"></div>
+ </div>
  <p class="note">Artworks and museum data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>.</p>
 </div>
 <div class="page" id="page" role="dialog" aria-modal="true" aria-label="Letter from the gallery"></div>
@@ -337,11 +353,12 @@ function browse(){
   $("#hlist").querySelectorAll(".hgo").forEach(b=>b.onclick=()=>show(b.dataset.e));
 }
 function tab(which){
-  const h=which==="history";
-  $("#artView").hidden=h;$("#histView").hidden=!h;
-  $("#tabArt").setAttribute("aria-selected",!h);$("#tabHist").setAttribute("aria-selected",h);
-  try{history.replaceState(null,"",h?"#history":location.pathname+location.search)}catch{}
+  const V={home:"homeView",art:"artView",history:"histView"},T={home:"tabHome",art:"tabArt",history:"tabHist"};
+  for(const k in V){$("#"+V[k]).hidden=k!==which;$("#"+T[k]).setAttribute("aria-selected",k===which)}
+  try{history.replaceState(null,"",which==="home"?location.pathname+location.search:"#"+which)}catch{}
+  scrollTo(0,0);
 }
-$("#tabArt").onclick=()=>tab("art");$("#tabHist").onclick=()=>tab("history");
-browse();if(location.hash==="#history")tab("history");
+$("#tabHome").onclick=()=>tab("home");$("#tabArt").onclick=()=>tab("art");$("#tabHist").onclick=()=>tab("history");
+document.querySelectorAll(".door").forEach(b=>b.onclick=()=>tab(b.dataset.go));
+browse();{const h=location.hash.slice(1);if(h==="art"||h==="history")tab(h);else if(ERAS.some(e=>e.id===h))tab("art")}
 </script></body></html>
