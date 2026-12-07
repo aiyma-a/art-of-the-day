@@ -157,12 +157,12 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 .page.e-usa{--bgA:#e5d0ac;--bgB:#a07a48;--paper:#f6ead0;--ink:#2d2010;--red:#8a5a2f}
 .pick.egypt{--red:#8a6a1a}.pick.grome{--red:#a8461f}.pick.medieval{--red:#2f3f8a}.pick.mughal{--red:#8a2f4a}.pick.korea{--red:#4a6a7a}.pick.usa{--red:#8a5a3a}
 
-.hist{max-width:640px;margin:26px auto 34px;text-align:left;border:1px solid rgba(107,58,26,.45);border-radius:16px;background:rgba(255,248,230,.55);padding:16px 22px 14px;box-shadow:0 2px 0 rgba(107,58,26,.15)}
-.hist .hk{font:400 14px "IM Fell English SC",serif;letter-spacing:.14em;color:#6b3a1a;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hist{max-width:520px;margin:26px auto 30px;text-align:center;border:1px solid rgba(107,58,26,.45);border-radius:16px;background:rgba(255,248,230,.55);padding:16px 22px 14px;box-shadow:0 2px 0 rgba(107,58,26,.15)}
+.hist .hk{justify-content:center;gap:18px;font:400 14px "IM Fell English SC",serif;letter-spacing:.14em;color:#6b3a1a;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hist h2{font:400 26px/1.2 "IM Fell English SC",serif;margin:6px 0 2px;color:#4a2610}
 .hist .hy{font-style:italic;opacity:.8;margin:0 0 8px}
 .hist p.hx{margin:0 0 10px;font-size:18px;line-height:1.6}
-.hist .hb{display:flex;gap:8px;flex-wrap:wrap}
+.hist .hb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .hist button{font:inherit;font-size:16px;cursor:pointer;background:rgba(107,58,26,.12);border:1px solid rgba(107,58,26,.5);color:#4a2610;border-radius:999px;padding:4px 14px}
 .hist button:hover{background:rgba(107,58,26,.22)}.hist button[disabled]{opacity:.4;cursor:default}
 
@@ -189,8 +189,8 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 .door span{display:block;font:400 22px "IM Fell English SC",serif;letter-spacing:.08em}.door small{font-style:italic;opacity:.8}
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:900px;margin:0 auto 24px}
-.tile{--c:#8a5a3a;font:inherit;text-align:left;cursor:pointer;color:#3a2010;background:linear-gradient(180deg,rgba(255,250,236,.8),rgba(240,222,186,.8));border:1px solid rgba(107,58,26,.45);border-left:9px solid var(--c);border-radius:6px 12px 12px 6px;padding:12px 14px;box-shadow:0 2px 0 rgba(107,58,26,.18);animation:tileIn .5s both;animation-delay:calc(var(--i)*40ms);transition:transform .2s,box-shadow .2s}
-.tile:hover,.tile:focus-visible{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 8px 14px rgba(74,38,16,.28)}
+.tile{--c:#8a5a3a;font:inherit;text-align:left;cursor:pointer;color:#3a2010;background:linear-gradient(180deg,rgba(255,250,236,.8),rgba(240,222,186,.8));border:1px solid rgba(107,58,26,.45);border-left:9px solid var(--c);border-radius:6px 12px 12px 6px;padding:12px 14px;box-shadow:0 2px 0 rgba(107,58,26,.18);transition:box-shadow .2s}
+.tile:hover,.tile:focus-visible{box-shadow:0 4px 10px rgba(74,38,16,.28)}
 .tile b{display:block;font:400 18px/1.25 "IM Fell English SC",serif;letter-spacing:.03em}
 .tile small{display:block;margin-top:4px;font-style:italic;opacity:.75}
 @keyframes tileIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -236,7 +236,7 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
  <div id="hpage" role="dialog" aria-modal="true" aria-labelledby="hpt" hidden><button class="close" id="hclose">← Back</button><div class="scr"><div class="rod"></div><div class="sheet" id="hsheet"></div><div class="rod"></div></div></div>
  <div id="histView" role="tabpanel" aria-labelledby="tabHist"  hidden>
   <section class="hist" id="hist" aria-labelledby="ht"></section>
-  <h2 class="hsec">Browse by region</h2><div class="regs" id="regs"></div>
+  <h2 class="hsec">Or browse by region</h2><div class="regs" id="regs"></div>
   <div class="hlist" id="hlist" aria-live="polite"></div>
  </div>
  <p class="note">Artworks and museum data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>.</p>
@@ -365,17 +365,16 @@ function histRender(){
   const d=new Date();d.setDate(d.getDate()-HOFF);
   const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),h=mix[((n%mix.length)+mix.length)%mix.length];
   const era=h.e&&ERAS.find(e=>e.id===h.e);
-  $("#hist").innerHTML=`<div class="hk"><span>History of the day</span><span>${esc(h.r)}</span></div><h2 id="ht">${esc(h.t)}</h2><p class="hy">${esc(h.y)} · ${d.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}</p><p class="hx">${esc(h.x)}</p><div class="hb"><button id="hOpen" class="un"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="4" rx="2" fill="#f7e8cc"/><rect x="3" y="5" width="14" height="7" fill="#f7e8cc" opacity=".7"/><rect x="1" y="11" width="18" height="4" rx="2" fill="#f7e8cc"/></svg>Unroll the scroll</button><button id="hPrev" ${HOFF>=6?"disabled":""}>← Earlier</button><button id="hNext" ${HOFF<=0?"disabled":""}>Later →</button>${era?`<button id="hEra">See the art of ${esc(era.in)}</button>`:""}</div>`;
-  $("#hOpen").onclick=()=>openScroll(h);$("#hPrev").onclick=()=>{HOFF++;histRender()};$("#hNext").onclick=()=>{HOFF--;histRender()};
-  if(era)$("#hEra").onclick=()=>show(era.id);
+  $("#hist").innerHTML=`<div class="hk"><span>History of the day</span><span>${esc(h.r)}</span></div><h2 id="ht">${esc(h.t)}</h2><p class="hy">${esc(h.y)}</p><div class="hb"><button id="hOpen" class="un"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="4" rx="2" fill="#f7e8cc"/><rect x="3" y="5" width="14" height="7" fill="#f7e8cc" opacity=".7"/><rect x="1" y="11" width="18" height="4" rx="2" fill="#f7e8cc"/></svg>Unroll the scroll</button></div>`;
+  $("#hOpen").onclick=()=>openScroll(h);
 }
 histRender();
-const REGS=[...new Set(HIST.map(h=>h.r))];let REG="All";
+const REGS=[...new Set(HIST.map(h=>h.r))];let REG=null;
 function browse(){
-  $("#regs").innerHTML=["All",...REGS].map(r=>`<button aria-pressed="${r===REG}" data-r="${esc(r)}">${esc(r)}${r==="All"?" ("+HIST.length+")":" ("+HIST.filter(h=>h.r===r).length+")"}</button>`).join("");
-  $("#regs").querySelectorAll("button").forEach(b=>b.onclick=()=>{REG=b.dataset.r;browse()});
+  $("#regs").innerHTML=REGS.map(r=>`<button aria-pressed="${r===REG}" data-r="${esc(r)}">${esc(r)}</button>`).join("");
+  $("#regs").querySelectorAll("button").forEach(b=>b.onclick=()=>{REG=REG===b.dataset.r?null:b.dataset.r;browse()});
   const col={"Africa":"#b7791f","Americas":"#2f7a55","East Asia":"#b4332a","South Asia":"#a63a6a","Southeast Asia":"#2f7f86","Oceania":"#2d6aa0","Middle East":"#7a4fa0","Central Asia":"#8a6a20","Europe":"#3c4f9a"};
-  const L=HIST.filter(h=>REG==="All"||h.r===REG);
+  const L=REG?HIST.filter(h=>h.r===REG):[];
   $("#hlist").className="tiles";
   $("#hlist").innerHTML=L.map((h,i)=>`<button class="tile" style="--c:${col[h.r]||"#8a5a3a"};--i:${Math.min(i,14)}" data-i="${HIST.indexOf(h)}"><b>${esc(h.t)}</b><small>${esc(h.y)} · ${esc(h.r)}</small></button>`).join("");
   $("#hlist").querySelectorAll(".tile").forEach(b=>b.onclick=()=>openScroll(HIST[+b.dataset.i]));
