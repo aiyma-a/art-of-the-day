@@ -165,12 +165,33 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 .hist .hb{display:flex;gap:8px;flex-wrap:wrap}
 .hist button{font:inherit;font-size:16px;cursor:pointer;background:rgba(107,58,26,.12);border:1px solid rgba(107,58,26,.5);color:#4a2610;border-radius:999px;padding:4px 14px}
 .hist button:hover{background:rgba(107,58,26,.22)}.hist button[disabled]{opacity:.4;cursor:default}
+
+.tabs{display:flex;justify-content:center;gap:10px;margin:14px 0 6px}
+.tabs button{font:400 19px "IM Fell English SC",serif;letter-spacing:.12em;cursor:pointer;color:#4a2610;background:rgba(107,58,26,.1);border:1px solid rgba(107,58,26,.5);border-radius:999px;padding:6px 26px}
+.tabs button[aria-selected=true]{background:#6b3a1a;color:#f7e8cc}
+[hidden]{display:none!important}
+.hsec{font:400 20px "IM Fell English SC",serif;letter-spacing:.14em;color:#6b3a1a;text-align:center;margin:10px 0 8px}
+.regs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:0 auto 14px}
+.regs button{font:inherit;font-size:16px;cursor:pointer;background:rgba(255,248,230,.5);border:1px solid rgba(107,58,26,.5);color:#4a2610;border-radius:999px;padding:4px 14px}
+.regs button[aria-pressed=true]{background:#6b3a1a;color:#f7e8cc}
+.hlist{max-width:640px;margin:0 auto 20px;text-align:left}
+.hlist details{border:1px solid rgba(107,58,26,.35);border-radius:12px;background:rgba(255,248,230,.45);padding:2px 16px;margin:0 0 8px}
+.hlist summary{cursor:pointer;padding:8px 0;font-size:18px;color:#4a2610}
+.hlist summary small{opacity:.7;font-style:italic;margin-left:6px}
+.hlist details p{margin:0 0 10px;font-size:17px;line-height:1.6}
 </style></head><body>
 <div class="wrap">
  <h1>Art of the Day</h1><p class="sub">A letter from the gallery arrives each day. Choose an age from anywhere in the world, and break the seal.</p>
  <div class="orn">✦ ❖ ✦</div>
- <section class="hist" id="hist" aria-labelledby="ht"></section>
+ <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="tabArt" aria-selected="true" aria-controls="artView">Art</button><button role="tab" id="tabHist" aria-selected="false" aria-controls="histView">History</button></div>
+ <div id="artView" role="tabpanel" aria-labelledby="tabArt">
  <div class="picker" id="eras"></div><p class="hintline">Tap a plate, or the painted panel, to open its letter.</p><div class="whenbar">Letter from <select id="when"></select></div>
+ </div>
+ <div id="histView" role="tabpanel" aria-labelledby="tabHist" hidden>
+  <section class="hist" id="hist" aria-labelledby="ht"></section>
+  <h2 class="hsec">Browse by region</h2><div class="regs" id="regs"></div>
+  <div class="hlist" id="hlist" aria-live="polite"></div>
+ </div>
  <details class="about"><summary>Behind the letters</summary>
  <p>Each morning the gallery picks one work for every age. The choice depends only on the date, so everyone who opens the page that day receives the same letter, and the “Letter from” menu lets you reread the past week.</p>
  <p>The pictures and the facts about them (dates, materials, sizes) come from <a href="https://www.metmuseum.org/art/collection">The Metropolitan Museum of Art’s Open Access collection</a>, which is free to use. The essays and the “fact of the day” were written for this page,.</p>
@@ -307,4 +328,20 @@ function histRender(){
   if(era)$("#hEra").onclick=()=>show(era.id);
 }
 histRender();
+const REGS=[...new Set(HIST.map(h=>h.r))];let REG="All";
+function browse(){
+  $("#regs").innerHTML=["All",...REGS].map(r=>`<button aria-pressed="${r===REG}" data-r="${esc(r)}">${esc(r)}${r==="All"?" ("+HIST.length+")":" ("+HIST.filter(h=>h.r===r).length+")"}</button>`).join("");
+  $("#regs").querySelectorAll("button").forEach(b=>b.onclick=()=>{REG=b.dataset.r;browse()});
+  const era=h=>h.e&&ERAS.find(e=>e.id===h.e);
+  $("#hlist").innerHTML=HIST.filter(h=>REG==="All"||h.r===REG).map(h=>`<details><summary>${esc(h.t)}<small>${esc(h.y)} · ${esc(h.r)}</small></summary><p>${esc(h.x)}</p>${era(h)?`<button class="hgo" data-e="${h.e}">See the art of ${esc(era(h).in)}</button>`:""}</details>`).join("");
+  $("#hlist").querySelectorAll(".hgo").forEach(b=>b.onclick=()=>show(b.dataset.e));
+}
+function tab(which){
+  const h=which==="history";
+  $("#artView").hidden=h;$("#histView").hidden=!h;
+  $("#tabArt").setAttribute("aria-selected",!h);$("#tabHist").setAttribute("aria-selected",h);
+  try{history.replaceState(null,"",h?"#history":location.pathname+location.search)}catch{}
+}
+$("#tabArt").onclick=()=>tab("art");$("#tabHist").onclick=()=>tab("history");
+browse();if(location.hash==="#history")tab("history");
 </script></body></html>
