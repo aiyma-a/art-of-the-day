@@ -187,6 +187,31 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 .door{font:inherit;cursor:pointer;text-align:center;color:#4a2610;background:rgba(255,248,230,.55);border:1px solid rgba(107,58,26,.5);border-radius:16px;padding:16px 26px;min-width:230px;box-shadow:0 2px 0 rgba(107,58,26,.15)}
 .door:hover{background:rgba(255,248,230,.85)}
 .door span{display:block;font:400 22px "IM Fell English SC",serif;letter-spacing:.08em}.door small{font-style:italic;opacity:.8}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:900px;margin:0 auto 24px}
+.tile{--c:#8a5a3a;font:inherit;text-align:left;cursor:pointer;color:#3a2010;background:linear-gradient(180deg,rgba(255,250,236,.8),rgba(240,222,186,.8));border:1px solid rgba(107,58,26,.45);border-left:9px solid var(--c);border-radius:6px 12px 12px 6px;padding:12px 14px;box-shadow:0 2px 0 rgba(107,58,26,.18);animation:tileIn .5s both;animation-delay:calc(var(--i)*40ms);transition:transform .2s,box-shadow .2s}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 8px 14px rgba(74,38,16,.28)}
+.tile b{display:block;font:400 18px/1.25 "IM Fell English SC",serif;letter-spacing:.03em}
+.tile small{display:block;margin-top:4px;font-style:italic;opacity:.75}
+@keyframes tileIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hist .un{display:inline-flex;align-items:center;gap:8px;background:#6b3a1a;color:#f7e8cc;border-color:#4a2610}
+.hist .un:hover{background:#7d4723}
+#hpage{position:fixed;inset:0;z-index:40;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#b58a58,#7d5732 70%);animation:hfade .35s both}
+#hpage .close{position:fixed;top:14px;left:14px;z-index:3}
+@keyframes hfade{from{opacity:0}to{opacity:1}}
+.scr{width:min(700px,92vw);margin:80px auto 50px;filter:drop-shadow(0 14px 20px rgba(30,15,5,.45))}
+.rod{position:relative;height:28px;border-radius:14px;background:linear-gradient(#c58a46,#8a5524 55%,#5a3014);z-index:2;margin:0 -18px}
+.rod:before,.rod:after{content:"";position:absolute;top:-5px;width:20px;height:38px;border-radius:8px;background:linear-gradient(90deg,#5a3014,#a8743a,#5a3014)}
+.rod:before{left:-8px}.rod:after{right:-8px}
+.sheet{overflow:hidden;max-height:0;margin:-6px 0;background:linear-gradient(90deg,rgba(120,80,30,.35),transparent 7%,transparent 93%,rgba(120,80,30,.35)),#f3e3c0;animation:unroll 1.7s .35s cubic-bezier(.3,.1,.2,1) forwards}
+.sheet .in{padding:44px 40px 40px;opacity:0;animation:hfade .9s 1.5s forwards}
+.sheet .hk{font:400 14px "IM Fell English SC",serif;letter-spacing:.14em;color:#8a4a1c;display:flex;justify-content:space-between}
+.sheet h2{font:400 34px/1.15 "IM Fell English SC",serif;color:#4a2610;margin:8px 0 4px}
+.sheet .hy{font-style:italic;opacity:.8;margin:0 0 14px}
+.sheet h2,.sheet .hy{text-align:center}.sheet p.hx{font-size:20px;line-height:1.7;margin:0 0 16px;text-align:left}.sheet p.hx:first-letter{font-size:2.5em;float:left;line-height:.85;padding:3px 5px 0 0;color:#8a4a1c}
+.sheet .hb button{font:inherit;cursor:pointer;background:rgba(107,58,26,.12);border:1px solid rgba(107,58,26,.5);color:#4a2610;border-radius:999px;padding:5px 16px;margin-right:8px}
+@keyframes unroll{to{max-height:1400px}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none;max-height:none}.sheet .in{animation:none;opacity:1}.tile{animation:none}#hpage{animation:none}}
 </style></head><body>
 <div class="wrap">
  <nav class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="tabHome" aria-selected="true" aria-controls="homeView">Home</button><button role="tab" id="tabArt" aria-selected="false" aria-controls="artView">Art of the Day</button><button role="tab" id="tabHist" aria-selected="false" aria-controls="histView">History of the Day</button></nav>
@@ -208,6 +233,7 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
   <h2 class="vt">Art of the Day</h2><p class="sub">A letter from the gallery arrives each day. Choose an age from anywhere in the world, and break the seal.</p>
   <div class="picker" id="eras"></div><p class="hintline">Tap a plate, or the painted panel, to open its letter.</p><div class="whenbar">Letter from <select id="when"></select></div>
  </div>
+ <div id="hpage" role="dialog" aria-modal="true" aria-labelledby="hpt" hidden><button class="close" id="hclose">← Back</button><div class="scr"><div class="rod"></div><div class="sheet" id="hsheet"></div><div class="rod"></div></div></div>
  <div id="histView" role="tabpanel" aria-labelledby="tabHist"  hidden>
   <section class="hist" id="hist" aria-labelledby="ht"></section>
   <h2 class="hsec">Browse by region</h2><div class="regs" id="regs"></div>
@@ -339,8 +365,8 @@ function histRender(){
   const d=new Date();d.setDate(d.getDate()-HOFF);
   const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),h=mix[((n%mix.length)+mix.length)%mix.length];
   const era=h.e&&ERAS.find(e=>e.id===h.e);
-  $("#hist").innerHTML=`<div class="hk"><span>History of the day</span><span>${esc(h.r)}</span></div><h2 id="ht">${esc(h.t)}</h2><p class="hy">${esc(h.y)} · ${d.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}</p><p class="hx">${esc(h.x)}</p><div class="hb"><button id="hPrev" ${HOFF>=6?"disabled":""}>← Earlier</button><button id="hNext" ${HOFF<=0?"disabled":""}>Later →</button>${era?`<button id="hEra">See the art of ${esc(era.in)}</button>`:""}</div>`;
-  $("#hPrev").onclick=()=>{HOFF++;histRender()};$("#hNext").onclick=()=>{HOFF--;histRender()};
+  $("#hist").innerHTML=`<div class="hk"><span>History of the day</span><span>${esc(h.r)}</span></div><h2 id="ht">${esc(h.t)}</h2><p class="hy">${esc(h.y)} · ${d.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}</p><p class="hx">${esc(h.x)}</p><div class="hb"><button id="hOpen" class="un"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="4" rx="2" fill="#f7e8cc"/><rect x="3" y="5" width="14" height="7" fill="#f7e8cc" opacity=".7"/><rect x="1" y="11" width="18" height="4" rx="2" fill="#f7e8cc"/></svg>Unroll the scroll</button><button id="hPrev" ${HOFF>=6?"disabled":""}>← Earlier</button><button id="hNext" ${HOFF<=0?"disabled":""}>Later →</button>${era?`<button id="hEra">See the art of ${esc(era.in)}</button>`:""}</div>`;
+  $("#hOpen").onclick=()=>openScroll(h);$("#hPrev").onclick=()=>{HOFF++;histRender()};$("#hNext").onclick=()=>{HOFF--;histRender()};
   if(era)$("#hEra").onclick=()=>show(era.id);
 }
 histRender();
@@ -348,10 +374,25 @@ const REGS=[...new Set(HIST.map(h=>h.r))];let REG="All";
 function browse(){
   $("#regs").innerHTML=["All",...REGS].map(r=>`<button aria-pressed="${r===REG}" data-r="${esc(r)}">${esc(r)}${r==="All"?" ("+HIST.length+")":" ("+HIST.filter(h=>h.r===r).length+")"}</button>`).join("");
   $("#regs").querySelectorAll("button").forEach(b=>b.onclick=()=>{REG=b.dataset.r;browse()});
-  const era=h=>h.e&&ERAS.find(e=>e.id===h.e);
-  $("#hlist").innerHTML=HIST.filter(h=>REG==="All"||h.r===REG).map(h=>`<details><summary>${esc(h.t)}<small>${esc(h.y)} · ${esc(h.r)}</small></summary><p>${esc(h.x)}</p>${era(h)?`<button class="hgo" data-e="${h.e}">See the art of ${esc(era(h).in)}</button>`:""}</details>`).join("");
-  $("#hlist").querySelectorAll(".hgo").forEach(b=>b.onclick=()=>show(b.dataset.e));
+  const col={"Africa":"#b7791f","Americas":"#2f7a55","East Asia":"#b4332a","South Asia":"#a63a6a","Southeast Asia":"#2f7f86","Oceania":"#2d6aa0","Middle East":"#7a4fa0","Central Asia":"#8a6a20","Europe":"#3c4f9a"};
+  const L=HIST.filter(h=>REG==="All"||h.r===REG);
+  $("#hlist").className="tiles";
+  $("#hlist").innerHTML=L.map((h,i)=>`<button class="tile" style="--c:${col[h.r]||"#8a5a3a"};--i:${Math.min(i,14)}" data-i="${HIST.indexOf(h)}"><b>${esc(h.t)}</b><small>${esc(h.y)} · ${esc(h.r)}</small></button>`).join("");
+  $("#hlist").querySelectorAll(".tile").forEach(b=>b.onclick=()=>openScroll(HIST[+b.dataset.i]));
 }
+let HLAST=null;
+function openScroll(h){
+  HLAST=document.activeElement;const era=h.e&&ERAS.find(e=>e.id===h.e);
+  $("#hsheet").innerHTML=`<div class="in"><div class="hk"><span>History of the day</span><span>${esc(h.r)}</span></div><h2 id="hpt">${esc(h.t)}</h2><p class="hy">${esc(h.y)}</p><p class="hx">${esc(h.x)}</p><div class="hb">${era?`<button id="hgo">See the art of ${esc(era.in)}</button>`:""}</div></div>`;
+  const pg=$("#hpage");pg.hidden=false;pg.scrollTop=0;document.body.classList.add("lock");
+  const sh=$("#hsheet");sh.style.animation="none";void sh.offsetWidth;sh.style.animation="";
+  const inn=sh.firstChild;inn.style.animation="none";void inn.offsetWidth;inn.style.animation="";
+  $("#hclose").focus();
+  if(era)$("#hgo").onclick=()=>{closeScroll();show(era.id)};
+}
+function closeScroll(){$("#hpage").hidden=true;document.body.classList.remove("lock");if(HLAST&&HLAST.focus)HLAST.focus()}
+$("#hclose").onclick=closeScroll;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#hpage").hidden)closeScroll()});
 function tab(which){
   const V={home:"homeView",art:"artView",history:"histView"},T={home:"tabHome",art:"tabArt",history:"tabHist"};
   for(const k in V){$("#"+V[k]).hidden=k!==which;$("#"+T[k]).setAttribute("aria-selected",k===which)}
