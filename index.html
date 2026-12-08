@@ -387,16 +387,17 @@ const hpick=(cls,color,svg,title,sub,id,wax="✦")=>`<button class="pick ${cls}"
 const hgrp=(l,html)=>`<div class="grp"><div class="gl">${l}</div><div class="shelf">${html}</div></div>`;
 function histDraw(){
   const mix=(()=>{const by=REGS.map(r=>HIST.filter(h=>h.r===r)),m=[];for(let i=0;by.some(a=>i<a.length);i++)for(const a of by)if(i<a.length)m.push(a[i]);return m})();
-  const n=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5),h=mix[((n%mix.length)+mix.length)%mix.length];
+  const n=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5),at=k=>mix[(((n-k)%mix.length)+mix.length)%mix.length],h=at(0);
   const root=$("#hroot");
   if(!REG){
     root.innerHTML=`<h2 class="vt">History of the Day</h2><p class="sub">A short story from the past arrives each day. Open today’s scroll, or choose a part of the world.</p>`+
      hgrp("Today",hpick("arch big",HCOL[h.r],HSCROLL(HCOL[h.r]),h.t,h.r+" · "+h.y,'id="hToday"',"✦"))+
+     hgrp("Earlier days",[1,2,3,4,5,6,7].map(k=>{const x=at(k),d=new Date();d.setDate(d.getDate()-k);return hpick("sc",HCOL[x.r],HSCROLL(HCOL[x.r]),x.t,(k==1?"Yesterday":d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"}))+" · "+x.y,`data-i="${HIST.indexOf(x)}"`,"✦")}).join(""))+
      hgrp("Africa &amp; the Middle East",["Africa","Middle East","Central Asia"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""))+
      hgrp("Europe &amp; the Americas",["Europe","Americas"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""))+
      hgrp("Asia &amp; the Pacific",["East Asia","South Asia","Southeast Asia","Oceania"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""));
     $("#hToday").onclick=()=>openScroll(h);
-    root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{REG=b.dataset.r;histDraw();scrollTo(0,0)});
+    root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{REG=b.dataset.r;histDraw();scrollTo(0,0)});root.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openScroll(HIST[+b.dataset.i]));
   }else{
     const L=HIST.filter(x=>x.r===REG),rows=[];for(let i=0;i<L.length;i+=4)rows.push(L.slice(i,i+4));
     root.innerHTML=`<button class="close back" id="hBack">← All regions</button><h2 class="vt">${esc(REG)}</h2><p class="sub">Choose a scroll to unroll.</p>`+
