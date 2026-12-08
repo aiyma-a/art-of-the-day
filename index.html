@@ -19,7 +19,7 @@ h1{font:400 clamp(38px,7vw,64px)/1.05 "IM Fell English SC",serif;text-align:cent
 .era b{display:block;font:400 22px "IM Fell English SC",serif}.era span{font-style:italic;font-size:16px}
 .note{text-align:center;font-size:14px;opacity:.7;margin-top:34px;font-style:italic}a{color:var(--red)}
 /* ---------- overlay ---------- */
-.page{position:fixed;inset:0;z-index:50;overflow:auto;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
+.page{position:fixed;inset:0;z-index:50;overflow:auto;overflow-x:hidden;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
  background:radial-gradient(ellipse at 50% 30%,var(--bgA,#e9d6aa),var(--bgB,#c9ae78) 95%)}
 .page.open{visibility:visible;opacity:1;transition:opacity .4s}
 .close{position:fixed;top:14px;left:14px;z-index:3;padding:8px 16px;font:700 14px "IM Fell English SC",serif;letter-spacing:.06em;color:var(--red);background:var(--paper);border:2px solid var(--red);cursor:pointer}
@@ -203,15 +203,15 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 .rod{position:relative;height:28px;border-radius:14px;background:linear-gradient(#c58a46,#8a5524 55%,#5a3014);z-index:2;margin:0 -18px}
 .rod:before,.rod:after{content:"";position:absolute;top:-5px;width:20px;height:38px;border-radius:8px;background:linear-gradient(90deg,#5a3014,#a8743a,#5a3014)}
 .rod:before{left:-8px}.rod:after{right:-8px}
-.sheet{overflow:hidden;max-height:0;margin:-6px 0;background:linear-gradient(90deg,rgba(120,80,30,.35),transparent 7%,transparent 93%,rgba(120,80,30,.35)),#f3e3c0;animation:unroll 1.7s .35s cubic-bezier(.3,.1,.2,1) forwards}
-.sheet .in{padding:44px 40px 40px;opacity:0;animation:hfade .9s 1.5s forwards}
-.sheet .hk{font:400 14px "IM Fell English SC",serif;letter-spacing:.14em;color:#8a4a1c;display:flex;justify-content:space-between}
-.sheet h2{font:400 34px/1.15 "IM Fell English SC",serif;color:#4a2610;margin:8px 0 4px}
-.sheet .hy{font-style:italic;opacity:.8;margin:0 0 14px}
-.sheet h2,.sheet .hy{text-align:center}.sheet p.hx{font-size:19px;line-height:1.7;margin:0 0 14px;text-align:left}.sheet .hy+p.hx{text-indent:0}.sheet .hy+p.hx:first-letter{font-size:2.5em;float:left;line-height:.85;padding:3px 5px 0 0;color:#8a4a1c}
-.sheet .hb button{font:inherit;cursor:pointer;background:rgba(107,58,26,.12);border:1px solid rgba(107,58,26,.5);color:#4a2610;border-radius:999px;padding:5px 16px;margin-right:8px}
+.hs{overflow:hidden;max-height:0;margin:-6px 0;background:linear-gradient(90deg,rgba(120,80,30,.35),transparent 7%,transparent 93%,rgba(120,80,30,.35)),#f3e3c0;animation:unroll 1.7s .35s cubic-bezier(.3,.1,.2,1) forwards}
+.hs .in{padding:44px 40px 40px;opacity:0;animation:hfade .9s 1.5s forwards}
+.hs .hk{font:400 14px "IM Fell English SC",serif;letter-spacing:.14em;color:#8a4a1c;display:flex;justify-content:space-between}
+.hs h2{font:400 34px/1.15 "IM Fell English SC",serif;color:#4a2610;margin:8px 0 4px}
+.hs .hy{font-style:italic;opacity:.8;margin:0 0 14px}
+.hs h2,.hs .hy{text-align:center}.hs p.hx{font-size:19px;line-height:1.7;margin:0 0 14px;text-align:left}.hs .hy+p.hx{text-indent:0}.hs .hy+p.hx:first-letter{font-size:2.5em;float:left;line-height:.85;padding:3px 5px 0 0;color:#8a4a1c}
+.hs .hb button{font:inherit;cursor:pointer;background:rgba(107,58,26,.12);border:1px solid rgba(107,58,26,.5);color:#4a2610;border-radius:999px;padding:5px 16px;margin-right:8px}
 @keyframes unroll{to{max-height:3200px}}
-@media (prefers-reduced-motion:reduce){.sheet{animation:none;max-height:none}.sheet .in{animation:none;opacity:1}.tile{animation:none}#hpage{animation:none}}
+@media (prefers-reduced-motion:reduce){.hs{animation:none;max-height:none}.hs .in{animation:none;opacity:1}.tile{animation:none}#hpage{animation:none}}
 .pick.arch .disc,.pick.sc .disc{border-radius:0}
 .pick.big{width:270px}.pick.big .disc{width:250px;height:160px;animation:float 4.5s ease-in-out infinite}
 .pick.sc .disc{height:110px;width:176px}
@@ -240,7 +240,7 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
   <h2 class="vt">Art of the Day</h2><p class="sub">A letter from the gallery arrives each day. Choose an age from anywhere in the world, and break the seal.</p>
   <div class="picker" id="eras"></div><p class="hintline">Tap a plate, or the painted panel, to open its letter.</p><div class="whenbar">Letter from <select id="when"></select></div>
  </div>
- <div id="hpage" role="dialog" aria-modal="true" aria-labelledby="hpt" hidden><button class="close" id="hclose">← Back</button><div class="scr"><div class="rod"></div><div class="sheet" id="hsheet"></div><div class="rod"></div></div></div>
+ <div id="hpage" role="dialog" aria-modal="true" aria-labelledby="hpt" hidden><button class="close" id="hclose">← Back</button><div class="scr"><div class="rod"></div><div class="hs" id="hsheet"></div><div class="rod"></div></div></div>
  <div id="histView" role="tabpanel" aria-labelledby="tabHist" hidden><div id="hroot" aria-live="polite"></div></div>
  <p class="note">Artworks and museum data: <a href="https://www.metmuseum.org/art/collection">The Met Open Access</a>.</p>
 </div>
