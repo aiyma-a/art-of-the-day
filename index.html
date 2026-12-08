@@ -69,6 +69,7 @@ h1{font:400 clamp(38px,7vw,64px)/1.05 "IM Fell English SC",serif;text-align:cent
 .fact b{font:400 14px "IM Fell English SC",serif;letter-spacing:.18em;font-style:normal;color:var(--red);display:block}
 .sign{margin-top:2em;text-align:right;font-style:italic}.sign .name{font:400 32px "Pinyon Script",cursive;font-style:normal;color:#4a2a10;margin-top:4px}
 .sheet .wax{display:inline-block;width:62px;height:62px;border-radius:50%;margin-top:12px;background:radial-gradient(circle at 35% 30%,#e25c5c,#8c2222 65%,#5e1414);box-shadow:0 3px 8px rgba(0,0,0,.45);color:#fbdada;font:700 26px/62px "IM Fell English SC",serif;text-align:center}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:1em 0;font-size:17px;line-height:1.35}.spec dt{font-variant:small-caps;letter-spacing:.06em;opacity:.75}.spec dd{margin:0;overflow-wrap:anywhere}.bg{margin:1.2em 0}.bg summary{cursor:pointer;font-style:italic}@media(max-width:600px){.spec{grid-template-columns:1fr;gap:0}.spec dd{margin-bottom:8px}}
 .ps{font-size:17px;margin-top:1.4em;text-indent:0}.tags{font-style:italic}
 
 .page.e-ren{--bgA:#e8d2a8;--bgB:#b3844f;--paper:#f6e6c6;--ink:#3b2412;--red:#8a3b12}
@@ -309,16 +310,14 @@ function letter(o,era){
   const P=[];
   P.push(`<p class="first">${OFF===0?"Today":"On"}, ${esc(longDate())}, I ${OFF===0?"send":"sent"} you an artwork from ${esc(era.in)}: a work called “${esc(o.title)}”, ${by}${date?(/^(undated|ca\.|about|probably)/i.test(date)?`, ${esc(lc(date))}`:`, dated ${esc(date)}`):""}. I have chosen it by lot from the gallery’s cases, which is how every letter of mine begins, and I think you will find that it repays a slow look.</p>`);
   P.push(`<div class="plate"><div class="pic"><img src="${esc(o.primaryImage||o.primaryImageSmall)}" alt="${esc(o.title)}"></div><figcaption>The enclosed plate: “${esc(o.title)}”${date?`, ${esc(date)}`:""}</figcaption></div>`);
-  P.push(`<div class="fact"><b>The fact of the day</b>${esc(fact)}</div>`);
-  P.push(`<p>And of this particular piece: ${esc(own.charAt(0).toLowerCase()+own.slice(1))}</p>`);
-  if(a)P.push(`<p>As for the maker: ${esc(a)}${o.artistDisplayBio?`, whom the museum’s catalogue describes as ${esc(o.artistDisplayBio)}`:""}. ${o.artistDisplayName&&o.culture?`The work belongs to ${esc(o.culture)} tradition. `:""}Whenever a name survives, it is worth pausing over it, for it means someone, long ago, cared enough to sign, to be remembered, or to be recorded by those who admired the work.</p>`);
-  else P.push(`<p>No name has been handed down for the maker${o.culture?`, though the museum attributes the piece to ${esc(o.culture)} culture`:""}. I find that rather moving: a person once sat down, mixed pigments and made this with great care, and what we have left is only the work, which still speaks for them.</p>`);
-  P.push(`<div class="divider">❦</div><h3>The age it comes from</h3>`);
-  era.essay.forEach(t=>P.push(`<p>${esc(t)}</p>`));
-  P.push(`<h3>How to look</h3><p>${esc(era.look)}</p>`);
-  const det=[o.medium&&`it is made with ${lc(o.medium)}`,o.dimensions&&`it measures ${o.dimensions}`,o.classification&&`the museum files it under “${o.classification}”`,o.department&&`in its ${o.department} department`].filter(Boolean);
-  if(det.length)P.push(`<p>For the record, ${det.map(esc).join("; ")}.${o.creditLine?` It reached the museum as: ${esc(o.creditLine)}.`:""}</p>`);
-  if(tags.length)P.push(`<p class="tags">The museum’s catalogue lists these subjects: ${tags.map(esc).join(", ")}.</p>`);
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  const made=[o.city,o.county,o.state,o.country,o.region].filter(Boolean).filter((v,i,x)=>x.indexOf(v)===i).join(", ");
+  const spec=[row("Title",o.title),row("Maker",a?a+(o.artistDisplayBio?" ("+o.artistDisplayBio+")":""):"Unknown maker"),row("Role",o.artistDisplayName&&o.artistRole),row("Culture",o.culture),row("Period",o.period),row("Dynasty",o.dynasty),row("Reign",o.reign),row("Date",date),row("Made in",made),row("Found at",o.excavation||o.locale),row("Type",o.objectName&&o.objectName!==o.classification?o.objectName:""),row("Medium",o.medium),row("Size",o.dimensions),row("Classification",o.classification),row("Museum department",o.department),row("Credit",o.creditLine),row("Accession no.",o.accessionNumber),row("On view",o.GalleryNumber?"Gallery "+o.GalleryNumber+" at the Met":"")].join("");
+  P.push(`<h3>About this work</h3><p>${esc(own.charAt(0).toUpperCase()+own.slice(1))}</p><dl class="spec">${spec}</dl>`);
+  if(a)P.push(`<h3>The maker</h3><p>${esc(a)}${o.artistDisplayBio?`, described by the museum as ${esc(o.artistDisplayBio)}`:""}.${o.culture?` The work belongs to ${esc(o.culture)} tradition.`:""}${o.artistWikidata_URL?` <a href="${esc(o.artistWikidata_URL)}" target="_blank" rel="noopener">More about the artist</a>.`:""}</p>`);
+  else P.push(`<h3>The maker</h3><p>No name has been handed down${o.culture?`; the museum attributes the piece to ${esc(o.culture)} culture`:""}. A person once made this with great care, and the work is what remains of them.</p>`);
+  if(tags.length)P.push(`<p class="tags">Subjects in the museum’s catalogue: ${tags.map(esc).join(", ")}.</p>`);
+  P.push(`<details class="bg"><summary>Background: the age it comes from</summary><div class="fact"><b>A fact about the age</b>${esc(fact)}</div>${era.essay.map(t=>`<p>${esc(t)}</p>`).join("")}<h3>How to look</h3><p>${esc(era.look)}</p></details>`);
   P.push(`<div class="divider">✦ ❖ ✦</div><p class="noind">That is all for this letter. Another envelope will arrive with another age, another hand and another story. Until then, keep looking.</p>`);
   P.push(`<div class="sign">Yours in wonder,<div class="name">The Keeper of the Gallery</div><span class="wax">✦</span></div>`);
   P.push(`<div class="turn">${OFF<6?`<button id="prevL">‹ Earlier letter</button>`:"<span></span>"}${OFF>0?`<button id="nextL">Later letter ›</button>`:"<span></span>"}</div>`);
