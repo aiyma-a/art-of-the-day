@@ -313,7 +313,9 @@ function letter(o,era){
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
   const made=[o.city,o.county,o.state,o.country,o.region].filter(Boolean).filter((v,i,x)=>x.indexOf(v)===i).join(", ");
   const spec=[row("Maker",a||"Unknown maker"),row("Culture",o.culture||o.period),row("Date",date),row("Made in",made),row("Medium",o.medium),row("Size",o.dimensions)].join("");
-  P.push(`<h3>What is going on here</h3><div id="sceneBox"><p>${esc(o.title)}${tags.length?`. The museum’s catalogue lists these subjects in the work: ${tags.map(t=>esc(lc(t))).join(", ")}`:""}${o.objectDate?`. It was made ${/^(undated|ca\.|about|probably)/i.test(date)?esc(lc(date)):"in "+esc(date)}`:""}.</p></div>`);
+  const when=o.objectDate?(/^(undated|ca\.|about|probably)/i.test(date)?lc(date):"in "+date):"";
+  const sc=[`The work is titled “${o.title}”.`,tags.length?`Looking at it, the museum’s catalogue picks out ${tags.map(lc).join(", ")}, so these are the things to find first.`:"",(o.medium||o.culture||when)?`${a?esc(a)+" made":"It was made"} it${o.medium?` with ${lc(o.medium)}`:""}${o.culture?`, in the tradition of ${o.culture}`:""}${when?`, ${when}`:""}.`:"",o.dimensions?`It is a ${/in\./.test(o.dimensions)?"physical object of about "+o.dimensions.replace(/^.*?:\s*/,""):"work of "+o.dimensions}, so imagine it at that scale rather than as a screen image.`:"",`Take a minute with the plate above: notice what is in the centre, where the light falls, and what the eye is pulled towards, then compare it with the title.`].filter(Boolean);
+  P.push(`<h3>What is going on here</h3><div id="sceneBox"><p>${sc.map(x=>x.startsWith("It was made")||x.includes(" made it")?x:esc(x)).join(" ")}</p></div>`);
   P.push(`<h3>About this work</h3><p>${esc(own.charAt(0).toUpperCase()+own.slice(1))}</p><dl class="spec">${spec}</dl>`);
   P.push(a?`<h3>The artist</h3><div class="artist" id="artistBox"><p>${esc(a)}${o.artistDisplayBio?`, ${esc(o.artistDisplayBio)}`:""}${o.culture?`. Tradition: ${esc(o.culture)}`:""}.</p></div>`:`<p>No maker’s name has been handed down${o.culture?`; the museum attributes this to ${esc(o.culture)} culture`:""}.</p>`);
   if(tags.length)P.push(`<p class="tags">Subjects in the museum’s catalogue: ${tags.map(esc).join(", ")}.</p>`);
@@ -344,7 +346,7 @@ async function fetchWork(era){
   for(let i=0;i<8;i++){try{const d=await j(MET+"/objects/"+ids[(start+i)%ids.length]);if(d.primaryImageSmall&&d.title)return d}catch{}}
   throw 0}
 async function sceneInfo(o){
-  const box=$("#sceneBox");if(!box)return;
+  const box=$("#sceneBox");if(!box)return;const old=box.innerHTML;
   try{const w=x=>new Set(x.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(v=>v.length>3)),T=w(o.title),last=(o.artistDisplayName||"").split(" ").pop().toLowerCase();
    const q=await j("https://en.wikipedia.org/w/api.php?origin=*&format=json&action=query&list=search&srlimit=3&srsearch="+encodeURIComponent(o.title+" "+(o.artistDisplayName||"")));
    for(const h of q.query.search){const H=w(h.title);let c=0;H.forEach(x=>{if(T.has(x))c++});
@@ -352,7 +354,7 @@ async function sceneInfo(o){
     const r=await j("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(h.title));
     const ex=(r.extract||"").replace(/\s+/g," ");if(last&&!ex.toLowerCase().includes(last))continue;
     const sn=ex.match(/[^.!?]+[.!?]+(\s|$)/g);if(!sn||$("#sceneBox")!==box)return;
-    box.innerHTML=`<p>${esc(sn.slice(0,4).join("").trim())}</p>`;return}
+    box.innerHTML=`<p>${esc(sn.slice(0,6).join("").trim())}</p>`+(sn.length<3?old:"");return}
   }catch{}}
 async function artistInfo(o){
   const box=$("#artistBox");if(!box||!o.artistWikidata_URL)return;
