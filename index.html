@@ -319,7 +319,6 @@ function letter(o,era){
   P.push(`<h3>About this work</h3><p>${esc(own.charAt(0).toUpperCase()+own.slice(1))}</p><dl class="spec">${spec}</dl>`);
   P.push(a?`<h3>The artist</h3><div class="artist" id="artistBox"><p>${esc(a)}${o.artistDisplayBio?`, ${esc(o.artistDisplayBio)}`:""}${o.culture?`. Tradition: ${esc(o.culture)}`:""}.</p></div>`:`<p>No maker’s name has been handed down${o.culture?`; the museum attributes this to ${esc(o.culture)} culture`:""}.</p>`);
   if(tags.length)P.push(`<p class="tags">Subjects in the museum’s catalogue: ${tags.map(esc).join(", ")}.</p>`);
-  P.push(`<details class="bg"><summary>Background: the age it comes from</summary><div class="fact"><b>A fact about the age</b>${esc(fact)}</div>${era.essay.map(t=>`<p>${esc(t)}</p>`).join("")}<h3>How to look</h3><p>${esc(era.look)}</p></details>`);
   P.push(`<div class="sign">Yours in wonder,<div class="name">The Keeper of the Gallery</div><span class="wax">✦</span></div>`);
   P.push(`<div class="turn">${OFF<6?`<button id="prevL">‹ Earlier letter</button>`:"<span></span>"}${OFF>0?`<button id="nextL">Later letter ›</button>`:"<span></span>"}</div>`);
   P.push(`<p class="ps"><b>P.S.</b> To see this work as the museum shows it, <a href="${esc(o.objectURL)}" target="_blank" rel="noopener">visit its page at the Met</a>.</p>`);
