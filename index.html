@@ -391,10 +391,10 @@ function histDraw(){
   const root=$("#hroot");
   if(!REG){
     root.innerHTML=`<h2 class="vt">History of the Day</h2><p class="sub">A short story from the past arrives each day. Open today’s scroll, or choose a part of the world.</p>`+
-     hgrp(`<span class="whenbar">Story from <select id="hwhen">${[0,1,2,3,4,5,6].map(k=>`<option value="${k}"${k==HDAY?" selected":""}>${k==0?"Today":k==1?"Yesterday":new Date(Date.now()-k*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</option>`).join("")}</select></span>`,hpick("arch big",HCOL[h.r],HSCROLL(HCOL[h.r]),h.t,h.r+" · "+h.y,'id="hToday"',"✦"))+
+     hgrp(HDAY?(HDAY==1?"Yesterday":new Date(Date.now()-HDAY*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})):"Today",hpick("arch big",HCOL[h.r],HSCROLL(HCOL[h.r]),h.t,h.r+" · "+h.y,'id="hToday"',"✦"))+
      hgrp("Africa &amp; the Middle East",["Africa","Middle East","Central Asia"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""))+
      hgrp("Europe &amp; the Americas",["Europe","Americas"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""))+
-     hgrp("Asia &amp; the Pacific",["East Asia","South Asia","Southeast Asia","Oceania"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""));
+     hgrp("Asia &amp; the Pacific",["East Asia","South Asia","Southeast Asia","Oceania"].map(r=>hpick("arch",HCOL[r],HART[r],r,HIST.filter(x=>x.r===r).length+" stories",`data-r="${r}"`)).join(""))+`<div class="whenbar">Story from <select id="hwhen">${[0,1,2,3,4,5,6].map(k=>`<option value="${k}"${k==HDAY?" selected":""}>${k==0?"Today":k==1?"Yesterday":new Date(Date.now()-k*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</option>`).join("")}</select></div>`;
     $("#hToday").onclick=()=>openScroll(h);$("#hwhen").onchange=e=>{HDAY=+e.target.value;histDraw()};
     root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{REG=b.dataset.r;histDraw();scrollTo(0,0)});root.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openScroll(HIST[+b.dataset.i]));
   }else{
