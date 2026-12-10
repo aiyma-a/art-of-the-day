@@ -8,16 +8,16 @@
 body{margin:0;color:var(--ink);font-family:"IM Fell English",Georgia,serif;font-size:19px;line-height:1.6;min-height:100vh;
  background:#e8d5a8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.lock{overflow:hidden}
-.wrap{max-width:1100px;margin:auto;padding:40px 22px 50px}
+.wrap{max-width:1100px;margin:auto;padding:20px 22px 24px}
 h1{font:400 clamp(38px,7vw,64px)/1.05 "IM Fell English SC",serif;text-align:center;margin:0;color:var(--red)}
-.sub{text-align:center;font-style:italic;font-size:21px;margin:8px auto 30px;max-width:560px}
-.orn{text-align:center;color:var(--red);letter-spacing:.6em;margin:10px 0}
+.sub{text-align:center;font-style:italic;font-size:21px;margin:4px auto 12px;max-width:560px;line-height:1.4}
+.orn{text-align:center;color:var(--red);letter-spacing:.6em;margin:2px 0 6px;line-height:1.2}
 .eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .era{position:relative;background:var(--paper);border:2px solid var(--red);padding:22px 14px 16px;text-align:center;cursor:pointer;font:inherit;color:inherit;box-shadow:4px 4px 0 rgba(122,31,31,.25);transition:.2s}
 .era:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:6px 8px 0 rgba(122,31,31,.3)}
 .era .wax{display:block;width:34px;height:34px;margin:-38px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d34b4b,#7a1f1f 70%);box-shadow:0 2px 4px rgba(0,0,0,.4);color:#f6c9c9;line-height:34px;font-size:15px}
 .era b{display:block;font:400 22px "IM Fell English SC",serif}.era span{font-style:italic;font-size:16px}
-.note{text-align:center;font-size:14px;opacity:.7;margin-top:34px;font-style:italic}a{color:var(--red)}
+.note{text-align:center;font-size:14px;opacity:.7;margin-top:16px;font-style:italic}a{color:var(--red)}
 /* ---------- overlay ---------- */
 .page{position:fixed;inset:0;z-index:50;overflow:auto;overflow-x:hidden;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
  background:radial-gradient(ellipse at 50% 30%,var(--bgA,#e9d6aa),var(--bgB,#c9ae78) 95%)}
@@ -134,7 +134,7 @@ body{background-color:#dcc29a}
 .vr{display:none}.picker{flex-direction:column;align-items:center}
 .gl{margin-bottom:6px}
 /* about */
-.about{max-width:640px;margin:34px auto 0;text-align:left;border:1px solid rgba(107,58,26,.4);border-radius:14px;background:rgba(255,248,230,.45);padding:4px 18px}
+.about{max-width:640px;margin:14px auto 0;text-align:left;border:1px solid rgba(107,58,26,.4);border-radius:14px;background:rgba(255,248,230,.45);padding:4px 18px}
 .about summary{cursor:pointer;font:400 17px "IM Fell English SC",serif;letter-spacing:.1em;color:#6b3a1a;padding:10px 0;list-style:none}
 .about summary::-webkit-details-marker{display:none}.about summary:before{content:"❦  "}
 .about p{margin:0 0 .9em;font-size:17px;line-height:1.6}
@@ -143,7 +143,7 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 :focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
 .pick,.turn button,.close,.whenbar select{min-height:44px}
 @media(max-width:600px){
- body{font-size:18px}.wrap{padding:26px 12px 40px}h1{font-size:36px}.sub{font-size:19px;margin-bottom:20px}
+ body{font-size:18px}.wrap{padding:8px 12px 18px}h1{font-size:36px}.sub{font-size:19px;margin-bottom:10px}
  .picker{gap:14px}.shelf{gap:8px;padding:4px 2px 18px;flex-wrap:wrap;justify-content:center}.pick{width:46%;max-width:168px}.pick .disc{width:120px;height:120px}.pick b{font-size:17px}
  .page .sheet-wrap{padding:60px 8px 50px}.sheet{padding:34px 20px 40px;font-size:18.5px;line-height:1.7}.sheet p{text-align:left;hyphens:auto}
  .plate .pic{padding:8px}.turn{flex-direction:column}.turn button{width:100%}.close{padding:8px 12px}
@@ -183,9 +183,9 @@ html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;overflow-anchor:none}
 
 .tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 -22px 10px;padding:10px 12px;background:rgba(220,194,154,.92);backdrop-filter:blur(4px);border-bottom:1px solid rgba(107,58,26,.35)}
 @media(max-width:600px){.tabs{margin:0 -12px 10px;gap:6px}.tabs button{font-size:16px;padding:6px 16px}}
-.why{max-width:640px;margin:0 auto 18px;text-align:left}.why p{margin:0 0 .9em;font-size:19px;line-height:1.65}
+.why{max-width:640px;margin:0 auto 10px;text-align:left}.why p{margin:0 0 .6em;font-size:19px;line-height:1.5}
 .vt{font:400 34px "IM Fell English SC",serif;color:#6b3a1a;text-align:center;margin:6px 0 4px}
-.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:6px 0 10px}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:4px 0 6px}
 .door{font:inherit;cursor:pointer;text-align:center;color:#4a2610;background:rgba(255,248,230,.55);border:1px solid rgba(107,58,26,.5);border-radius:16px;padding:16px 26px;min-width:230px;box-shadow:0 2px 0 rgba(107,58,26,.15)}
 .door:hover{background:rgba(255,248,230,.85)}
 .door span{display:block;font:400 22px "IM Fell English SC",serif;letter-spacing:.08em}.door small{font-style:italic;opacity:.8}
