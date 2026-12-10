@@ -314,8 +314,17 @@ function letter(o,era){
   const made=[o.city,o.county,o.state,o.country,o.region].filter(Boolean).filter((v,i,x)=>x.indexOf(v)===i).join(", ");
   const spec=[row("Maker",a||"Unknown maker"),row("Culture",o.culture||o.period),row("Date",date),row("Made in",made),row("Medium",o.medium),row("Size",o.dimensions),row("Type",o.objectName&&o.objectName!==o.classification?o.objectName:""),row("Classification",o.classification),row("Museum department",o.department),row("Credit",o.creditLine),row("Accession no.",o.accessionNumber),row("On view",o.GalleryNumber?"Gallery "+o.GalleryNumber+" at the Met":"")].join("");
   const when=o.objectDate?(/^(undated|ca\.|about|probably)/i.test(date)?lc(date):"in "+date):"";
-  const sc=[`The work is titled “${o.title}”.`,tags.length?`Looking at it, the museum’s catalogue picks out ${tags.map(lc).join(", ")}, so these are the things to find first.`:"",(o.medium||o.culture||when)?`${a?esc(a)+" made":"It was made"} it${o.medium?` with ${lc(o.medium)}`:""}${o.culture?`, in the tradition of ${o.culture}`:""}${when?`, ${when}`:""}.`:"",].filter(Boolean);
-  P.push(`<h3>What is going on here</h3><div id="sceneBox"><p>${sc.map(x=>x.startsWith("It was made")||x.includes(" made it")?x:esc(x)).join(" ")}</p></div>`);
+  const place=[o.city,o.county,o.state,o.country,o.region].filter(Boolean).filter((v,i,x)=>x.indexOf(v)===i).join(", "),kind=(o.objectName||o.classification||"work").toLowerCase();
+  const sc=[`The work is titled “${o.title}”.`,
+   tags.length?`Looking at it, the museum’s catalogue picks out ${tags.map(lc).join(", ")}, so these are the things to find first.`:"",
+   a?`${a} is credited as the maker.`:"No maker’s name has been handed down.",
+   (o.medium||o.culture||when)?`${o.medium?`The medium is ${lc(o.medium)}`:"It"}${o.culture?`${o.medium?", made":" was made"} in the tradition of ${o.culture}`:""}${when?`${o.medium||o.culture?", ":" was made "}${when}`:""}.`:"",
+   place?`The museum records it as made in ${place}, which tells you where to picture the person who made it.`:"",
+   (o.period||o.dynasty||o.reign)?`It belongs to ${[o.dynasty,o.period,o.reign].filter(Boolean).join(", ")}, so it carries the tastes and politics of that moment.`:"",
+   o.dimensions?`It is a ${kind} measuring ${o.dimensions.replace(/^.*?:\s*/,"")}, which is the size to hold in your mind as you look at the plate.`:"",
+   a&&o.artistDisplayBio?`The museum describes the maker as ${o.artistDisplayBio}, so this piece sits inside a longer working life rather than standing alone.`:"",
+   o.GalleryNumber?`You can see it in person at the Met, in Gallery ${o.GalleryNumber}.`:(o.department?`In the museum it is looked after by the ${o.department} department.`:"")].filter(Boolean);
+  P.push(`<h3>What is going on here</h3><div id="sceneBox"><p>${sc.map(esc).join(" ")}</p></div>`);
   P.push(`<h3>Technical details</h3><dl class="spec">${spec}</dl>`);
   P.push(a?`<h3>The artist</h3><div class="artist" id="artistBox"><p>${esc(a)}${o.artistDisplayBio?`, ${esc(o.artistDisplayBio)}`:""}${o.culture?`. Tradition: ${esc(o.culture)}`:""}.</p></div>`:`<p>No maker’s name has been handed down${o.culture?`; the museum attributes this to ${esc(o.culture)} culture`:""}.</p>`);
   if(tags.length)P.push(`<p class="tags">Subjects in the museum’s catalogue: ${tags.map(esc).join(", ")}.</p>`);
@@ -344,13 +353,13 @@ async function fetchWork(era){
   for(let i=0;i<8;i++){try{const d=await j(MET+"/objects/"+ids[(start+i)%ids.length]);if(d.primaryImageSmall&&d.title)return d}catch{}}
   throw 0}
 async function sceneInfo(o){
-  const box=$("#sceneBox");if(!box)return;const old=box.innerHTML;
+  const box=$("#sceneBox");if(!box||!o.artistDisplayName)return;const old=box.innerHTML;
   try{const w=x=>new Set(x.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(v=>v.length>3)),T=w(o.title),last=(o.artistDisplayName||"").split(" ").pop().toLowerCase();
    const q=await j("https://en.wikipedia.org/w/api.php?origin=*&format=json&action=query&list=search&srlimit=3&srsearch="+encodeURIComponent(o.title+" "+(o.artistDisplayName||"")));
    for(const h of q.query.search){const H=w(h.title);let c=0;H.forEach(x=>{if(T.has(x))c++});
     if(!H.size||c/H.size<.6)continue;
     const r=await j("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(h.title));
-    const ex=(r.extract||"").replace(/\s+/g," ");if(last&&!ex.toLowerCase().includes(last))continue;
+    const ex=(r.extract||"").replace(/\s+/g," ");if(!last||!ex.toLowerCase().includes(last))continue;
     const sn=ex.match(/[^.!?]+[.!?]+(\s|$)/g);if(!sn||$("#sceneBox")!==box)return;
     box.innerHTML=`<p>${esc(sn.slice(0,6).join("").trim())}</p>`+(sn.length<3?old:"");return}
   }catch{}}
